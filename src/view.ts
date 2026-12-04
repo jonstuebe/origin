@@ -1,18 +1,19 @@
-import clsx from 'clsx'
 import { Array, Option } from 'effect'
 import { AsyncData } from 'foldkit'
 import { Document, Html, HtmlBuilder } from 'foldkit/html'
 
+import * as Advent from './advent'
+import { RESULT_ID } from './command'
 import {
   AppUpdate,
   type ArchiveEntry,
-  type DayProgress,
+  DayProgress,
   type Fact,
   type FactState,
   FetchError,
-  type Verdict,
-  countVerdicts,
+  countGuesses,
   dayProgress,
+  guessOutcome,
   streak,
 } from './domain'
 import { editionDateKey, todayNumber } from './edition'
@@ -20,13 +21,15 @@ import { countdown, longDate, shortDate } from './format'
 import { Message } from './message'
 import { type Model } from './model'
 import { AppRoute, archiveRouter, editionRouter, todayRouter } from './route'
+import { ADVENT_PATH, adventNote } from './season'
 
 type H = HtmlBuilder<Message>
 
-const VERDICTS: ReadonlyArray<{ verdict: Verdict; label: string }> = [
-  { verdict: 'Knew', label: 'I knew it' },
-  { verdict: 'New', label: 'New to me' },
-]
+const LETTERS = ['A', 'B', 'C', 'D'] as const
+
+const QUESTION_ID = 'question'
+
+const letterFor = (index: number): string => LETTERS[index] ?? String(index + 1)
 
 // HEADER
 
@@ -52,55 +55,121 @@ const headerView = (maybeNumber: Option.Option<number>, h: H): Html =>
 
 // EDITION
 
-const verdictView = (fact: Fact, day: DayProgress, model: Model, h: H): Html =>
-  h.div(
-    [h.Class('verdict')],
+type ChoiceMark = 'Open' | 'RightGuess' | 'Answer' | 'WrongGuess' | 'Other'
+
+const CHOICE_MARKS: Record<
+  ChoiceMark,
+  { className: string; maybeTag: Option.Option<string>; accessibleNote: string }
+> = {
+  Open: { className: '', maybeTag: Option.none(), accessibleNote: '' },
+  RightGuess: {
+    className: 'is-right',
+    maybeTag: Option.some('Your guess'),
+    accessibleNote: ' (your guess, the answer)',
+  },
+  Answer: {
+    className: 'is-right',
+    maybeTag: Option.some('The answer'),
+    accessibleNote: ' (the answer)',
+  },
+  WrongGuess: {
+    className: 'is-wrong',
+    maybeTag: Option.some('Your guess'),
+    accessibleNote: ' (your guess)',
+  },
+  Other: { className: 'is-dim', maybeTag: Option.none(), accessibleNote: '' },
+}
+
+const choiceMark = (
+  day: DayProgress,
+  index: number,
+  answer: number,
+): ChoiceMark =>
+  DayProgress.match(day, {
+    Untouched: (): ChoiceMark => 'Open',
+    LegacyRevealed: (): ChoiceMark => (index === answer ? 'Answer' : 'Other'),
+    Guessed: ({ choice }): ChoiceMark =>
+      index === answer
+        ? choice === index
+          ? 'RightGuess'
+          : 'Answer'
+        : choice === index
+          ? 'WrongGuess'
+          : 'Other',
+  })
+
+const choicesView = (fact: Fact, day: DayProgress, h: H): Html => {
+  const isOpen = DayProgress.guards.Untouched(day)
+  return h.div(
+    [h.Role('group'), h.AriaLabelledBy(QUESTION_ID)],
     [
-      h.p([], ['Did you already know this?']),
-      h.div(
-        [h.Class('vbtns')],
-        Array.map(VERDICTS, ({ verdict, label }) => {
-          const isOn = Option.exists(
-            day.maybeVerdict,
-            marked => marked === verdict,
-          )
-          return h.keyed('button')(
-            verdict,
-            [
-              h.Type('button'),
-              h.Class(clsx({ on: isOn })),
-              h.AriaPressed(isOn ? 'true' : 'false'),
-              h.OnClick(Message.ClickedVerdict({ verdict })),
-            ],
-            [label],
-          )
-        }),
-      ),
-      Option.match(day.maybeVerdict, {
-        onNone: () => h.empty,
-        onSome: () =>
-          h.p(
-            [h.Class('share-row')],
+      h.ol(
+        [h.Class('choices')],
+        Array.map(fact.options, (option, index) => {
+          const letter = letterFor(index)
+          const mark = CHOICE_MARKS[choiceMark(day, index, fact.answer)]
+          return h.keyed('li')(
+            letter,
+            [],
             [
               h.button(
                 [
                   h.Type('button'),
-                  h.Class('share link'),
-                  h.OnClick(Message.ClickedShare()),
+                  h.Class(mark.className),
+                  h.Disabled(!isOpen),
+                  h.AriaLabel(`${letter}: ${option}${mark.accessibleNote}`),
+                  h.OnClick(Message.ClickedChoice({ choice: index })),
                 ],
                 [
-                  fact.number === todayNumber(model.clock.today)
-                    ? 'Share today’s result'
-                    : 'Share this one',
+                  h.span([h.Class('l')], [letter.toLowerCase()]),
+                  h.span([h.Class('t')], [option]),
+                  Option.match(mark.maybeTag, {
+                    onNone: () => h.empty,
+                    onSome: tag => h.span([h.Class('tag')], [tag]),
+                  }),
                 ],
               ),
-              h.span(
-                [h.Class('toast'), h.AriaLive('polite')],
-                [toastText(model)],
-              ),
             ],
-          ),
-      }),
+          )
+        }),
+      ),
+    ],
+  )
+}
+
+const resultLineView = (fact: Fact, day: DayProgress, h: H): Html =>
+  DayProgress.match(day, {
+    Untouched: () => h.empty,
+    LegacyRevealed: () => h.empty,
+    Guessed: ({ choice }) =>
+      h.p(
+        [h.Id(RESULT_ID), h.Tabindex(-1), h.Class('verdict-line')],
+        guessOutcome(choice, fact.answer) === 'Right'
+          ? [h.b([], ['Right.']), ' You guessed it.']
+          : [
+              h.b([h.Class('miss')], ['Not quite.']),
+              ` It was ${letterFor(fact.answer)}.`,
+            ],
+      ),
+  })
+
+const shareRowView = (fact: Fact, model: Model, h: H): Html =>
+  h.p(
+    [h.Class('share-row')],
+    [
+      h.button(
+        [
+          h.Type('button'),
+          h.Class('share link'),
+          h.OnClick(Message.ClickedShare()),
+        ],
+        [
+          fact.number === todayNumber(model.clock.today)
+            ? 'Share today’s result'
+            : 'Share this one',
+        ],
+      ),
+      h.span([h.Class('toast'), h.AriaLive('polite')], [toastText(model)]),
     ],
   )
 
@@ -120,27 +189,15 @@ const answerView = (fact: Fact, day: DayProgress, model: Model, h: H): Html =>
     [h.Class('answer')],
     [
       h.hr([h.Class('rule')]),
+      resultLineView(fact, day, h),
       h.p([h.Class('headline')], [fact.headline]),
       h.p([h.Class('body')], [fact.body]),
-      verdictView(fact, day, model, h),
+      shareRowView(fact, model, h),
     ],
   )
 
-const guessView = (h: H): Html =>
-  h.div(
-    [],
-    [
-      h.p([h.Class('hint')], ['Take a guess before you look.']),
-      h.button(
-        [
-          h.Type('button'),
-          h.Class('reveal link'),
-          h.OnClick(Message.ClickedReveal()),
-        ],
-        ['Reveal the answer'],
-      ),
-    ],
-  )
+const guessHintView = (h: H): Html =>
+  h.p([h.Class('hint')], ['Take a guess before you look.'])
 
 const backLinksView = (h: H): Html =>
   h.nav(
@@ -154,12 +211,14 @@ const backLinksView = (h: H): Html =>
 const factView = (fact: Fact, model: Model, h: H): Html => {
   const day = dayProgress(model.progress, fact.number)
   const isToday = fact.number === todayNumber(model.clock.today)
-  const isAnswerShown = day.isRevealed || !isToday
   return h.section(
     [],
     [
-      h.h2([h.Class('q')], [fact.question]),
-      isAnswerShown ? answerView(fact, day, model, h) : guessView(h),
+      h.h2([h.Id(QUESTION_ID), h.Class('q')], [fact.question]),
+      choicesView(fact, day, h),
+      DayProgress.guards.Untouched(day)
+        ? guessHintView(h)
+        : answerView(fact, day, model, h),
       isToday ? h.empty : backLinksView(h),
     ],
   )
@@ -276,14 +335,11 @@ const statsView = (model: Model, h: H): Html =>
       ),
       h.span(
         [],
-        [h.b([], [String(countVerdicts(model.progress, 'New'))]), ' learned'],
+        [h.b([], [String(countGuesses(model.progress, 'Right'))]), ' right'],
       ),
       h.span(
         [],
-        [
-          h.b([], [String(countVerdicts(model.progress, 'Knew'))]),
-          ' already knew',
-        ],
+        [h.b([], [String(countGuesses(model.progress, 'Missed'))]), ' missed'],
       ),
       h.span(
         [h.Class('next')],
@@ -292,10 +348,27 @@ const statsView = (model: Model, h: H): Html =>
     ],
   )
 
+// SEASONAL NOTE
+
+const adventNoteView = (model: Model, h: H): Html =>
+  Option.match(adventNote(model.clock.today), {
+    onNone: () => h.empty,
+    onSome: note =>
+      h.aside(
+        [h.Class('season'), h.AriaLabel('Seasonal')],
+        [
+          h.b([h.Class('star'), h.AriaHidden(true)], ['✦']),
+          h.span([], [note]),
+          h.a([h.Href(ADVENT_PATH)], ['Open Advent']),
+        ],
+      ),
+  })
+
 const dayPageView = (number: number, model: Model, h: H): Html =>
   h.div(
     [],
     [
+      adventNoteView(model, h),
       editionView(number, model, h),
       statsView(model, h),
       h.p(
@@ -424,6 +497,25 @@ const updateToastView = (model: Model, h: H): Html =>
     ],
   )
 
+// ADVENT
+
+const adventDocument = (page: Advent.Page, model: Model, h: H): Document => ({
+  title: Advent.documentTitle(page),
+  body: h.div(
+    [],
+    [
+      h.submodel({
+        slotId: 'advent',
+        model: model.advent,
+        view: Advent.view,
+        viewInputs: { page, today: model.clock.today },
+        toParentMessage: message => Message.GotAdventMessage({ message }),
+      }),
+      updateToastView(model, h),
+    ],
+  ),
+})
+
 // DOCUMENT
 
 const pageView = (
@@ -472,5 +564,8 @@ export const view = (model: Model, h: H): Document => {
       title: 'Origin',
       body: pageView(Option.none(), notFoundView(h), model, h),
     }),
+    Advent: () => adventDocument(Advent.Page.Calendar(), model, h),
+    AdventDay: ({ day }) => adventDocument(Advent.Page.Day({ day }), model, h),
+    AdventArchive: () => adventDocument(Advent.Page.Archive(), model, h),
   })
 }

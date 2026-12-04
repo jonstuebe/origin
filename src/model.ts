@@ -1,5 +1,6 @@
 import { Schema } from 'effect'
 
+import * as Advent from './advent'
 import { ClockReading } from './clock'
 import { AppUpdate, ArchiveAsyncData, FactAsyncData, Progress } from './domain'
 import { ShareOutcome } from './message'
@@ -14,5 +15,6 @@ export const Model = Schema.Struct({
   progress: Progress,
   maybeShareOutcome: Schema.Option(ShareOutcome),
   appUpdate: AppUpdate,
+  advent: Advent.Model,
 })
 export type Model = typeof Model.Type

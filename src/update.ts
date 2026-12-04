@@ -1,13 +1,15 @@
-import { Array, Option } from 'effect'
+import { Array, Option, pipe } from 'effect'
 import { AsyncData, Calendar, Update } from 'foldkit'
 import { UrlRequest } from 'foldkit/navigation'
 import { modifyFields } from 'foldkit/struct'
 import { toString as urlToString } from 'foldkit/url'
 
+import * as Advent from './advent'
 import {
   ActivateUpdate,
   FetchArchive,
   FetchFact,
+  FocusResult,
   LoadExternal,
   NavigateInternal,
   SaveProgress,
@@ -17,14 +19,11 @@ import {
 import {
   AppUpdate,
   ArchiveAsyncData,
-  type DayProgress,
   FactAsyncData,
   type FactState,
-  type Progress,
-  type Verdict,
   dayProgress,
+  recordGuess,
   streak,
-  updateDay,
 } from './domain'
 import { todayNumber } from './edition'
 import { Message } from './message'
@@ -42,6 +41,9 @@ export const viewedNumber = (model: Model): Option.Option<number> =>
     Edition: ({ number }) => Option.some(number),
     Archive: () => Option.none(),
     NotFound: () => Option.none(),
+    Advent: () => Option.none(),
+    AdventDay: () => Option.none(),
+    AdventArchive: () => Option.none(),
   })
 
 /** True when an edition number is a past edition the reader can open. */
@@ -94,6 +96,27 @@ const loadArchive: Step = model => {
 
 const keepModel: Step = model => ({ model })
 
+const foldAdvent = Update.foldChild({
+  update: Advent.update,
+  read: (model: Model) => Option.some(model.advent),
+  write: (model, nextAdvent) =>
+    modifyFields(model, { advent: () => nextAdvent }),
+  toParentMessage: message => Message.GotAdventMessage({ message }),
+})
+
+const foldAdventPage = Update.foldChild({
+  update: Advent.loadForPage,
+  read: (model: Model) => Option.some(model.advent),
+  write: (model, nextAdvent) =>
+    modifyFields(model, { advent: () => nextAdvent }),
+  toParentMessage: message => Message.GotAdventMessage({ message }),
+})
+
+const loadAdventPage =
+  (page: Advent.Page): Step =>
+  model =>
+    foldAdventPage(model, { page, today: model.clock.today })
+
 /** Loads whatever the current route needs that isn't loaded yet. Today's fact is always kept current. */
 export const loadForRoute: Step = model =>
   Update.combine(model, [
@@ -103,35 +126,30 @@ export const loadForRoute: Step = model =>
       Edition: ({ number }) => loadPastFact(number),
       Archive: () => loadArchive,
       NotFound: () => keepModel,
+      Advent: () => loadAdventPage(Advent.Page.Calendar()),
+      AdventDay: ({ day }) => loadAdventPage(Advent.Page.Day({ day })),
+      AdventArchive: () => loadAdventPage(Advent.Page.Archive()),
     }),
   ])
 
-const changeProgress = (
-  model: Model,
-  number: number,
-  change: (day: DayProgress) => DayProgress,
-): UpdateReturn => {
-  const progress: Progress = updateDay(number, change)(model.progress)
-  return {
-    model: modifyFields(model, {
-      progress: () => progress,
-      maybeShareOutcome: () => Option.none(),
+const guess = (model: Model, choice: number): UpdateReturn =>
+  pipe(
+    viewedNumber(model),
+    Option.flatMap(number => factFor(model, number)),
+    Option.flatMap(fact =>
+      recordGuess(fact.number, choice, fact.answer)(model.progress),
+    ),
+    Option.match({
+      onNone: () => ({ model }),
+      onSome: progress => ({
+        model: modifyFields(model, {
+          progress: () => progress,
+          maybeShareOutcome: () => Option.none(),
+        }),
+        commands: [SaveProgress({ progress }), FocusResult()],
+      }),
     }),
-    commands: [SaveProgress({ progress })],
-  }
-}
-
-const recordVerdict =
-  (verdict: Verdict) =>
-  (day: DayProgress): DayProgress => ({
-    isRevealed: day.isRevealed,
-    maybeVerdict: Option.some(verdict),
-  })
-
-const reveal = (day: DayProgress): DayProgress => ({
-  isRevealed: true,
-  maybeVerdict: day.maybeVerdict,
-})
+  )
 
 /** The fact shown for an edition number, if it is loaded. */
 export const factFor = (model: Model, number: number) =>
@@ -199,14 +217,8 @@ export const update = (model: Model, message: Message) =>
     CompletedScrollToTop: () => ({ model }),
     CompletedSaveProgress: () => ({ model }),
 
-    ClickedReveal: () =>
-      changeProgress(model, todayNumber(model.clock.today), reveal),
-
-    ClickedVerdict: ({ verdict }) =>
-      Option.match(viewedNumber(model), {
-        onNone: () => ({ model }),
-        onSome: number => changeProgress(model, number, recordVerdict(verdict)),
-      }),
+    ClickedChoice: ({ choice }) => guess(model, choice),
+    CompletedFocusResult: () => ({ model }),
 
     ClickedShare: () =>
       Option.match(
@@ -278,6 +290,8 @@ export const update = (model: Model, message: Message) =>
     }),
 
     CompletedActivateUpdate: () => ({ model }),
+
+    GotAdventMessage: ({ message }) => foldAdvent(model, message),
 
     FailedFetchArchive: ({ error }) => ({
       model: modifyFields(model, {

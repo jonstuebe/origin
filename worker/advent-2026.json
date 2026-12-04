@@ -1,0 +1,381 @@
+[
+  {
+    "day": 1,
+    "category": "Traditions",
+    "question": "Why do advent calendars have little doors?",
+    "options": [
+      "Monks used them to count prayers in the 1600s",
+      "A Munich printer remembered his mother sewing 24 treats onto a card",
+      "A Swiss chocolate maker invented them to sell more chocolate",
+      "They copy an ancient Roman festival calendar"
+    ],
+    "answer": 1,
+    "story": [
+      "Gerhard Lang grew up in southern Germany, where his mother made him a countdown by stitching 24 small treats onto a piece of cardboard, one to eat each day of December.",
+      "As an adult he became a partner in a Munich printing firm, and in the early 1900s he started printing some of the first commercial advent calendars. Later versions added little paper doors to open each day. Chocolate didn’t show up behind them until decades later."
+    ]
+  },
+  {
+    "day": 2,
+    "category": "Folklore",
+    "question": "Why do we hang stockings by the fire?",
+    "options": [
+      "Victorian shops gave away free stockings in December",
+      "Children’s shoes were too small to hold presents",
+      "A legend about Saint Nicholas and three sisters’ dowries",
+      "Queen Victoria’s children started it at Windsor"
+    ],
+    "answer": 2,
+    "story": [
+      "The story goes back to Nicholas, a 4th-century bishop of Myra in what is now Turkey. He heard of a poor man who couldn’t afford dowries for his three daughters, which meant they couldn’t marry.",
+      "Nicholas didn’t want credit, so he came by at night and tossed bags of gold through the window. They landed in the girls’ stockings, which were hanging by the fire to dry. Children have been hanging stockings ever since, hoping for the same luck."
+    ]
+  },
+  {
+    "day": 3,
+    "category": "Santa",
+    "question": "Did Coca-Cola make Santa’s suit red?",
+    "options": [
+      "Yes, Coke’s 1931 ads turned him red",
+      "No, Disney changed it in the 1930s",
+      "No, it came from Dutch navy uniforms",
+      "No, Santa was wearing red decades earlier"
+    ],
+    "answer": 3,
+    "story": [
+      "Red-suited Santas were already on magazine covers and postcards around 1900, more than 25 years before Coca-Cola got involved. Before that, he showed up in green, tan, and even blue.",
+      "What Coke did was make one version stick. Starting in 1931, artist Haddon Sundblom painted a warm, chubby, rosy-cheeked Santa for the company’s holiday ads, and kept painting him for over 30 years. The red came first; Coke made that particular Santa famous."
+    ]
+  },
+  {
+    "day": 4,
+    "category": "Words",
+    "question": "Why do people write Christmas as “Xmas”?",
+    "options": [
+      "Shop signs needed shorter words in the 1900s",
+      "X is the Greek letter chi, the first letter of “Christ” in Greek",
+      "It crosses out “Christ” on purpose",
+      "A newspaper typo that stuck"
+    ],
+    "answer": 1,
+    "story": [
+      "In Greek, Christ is written Χριστός (Christos), and it starts with the letter chi, which looks exactly like an X. Christians had been using X as shorthand for Christ for centuries.",
+      "English writers were spelling Christmas with an X back in the 1500s. So Xmas isn’t a modern shortcut. It’s one of the oldest abbreviations in the language."
+    ]
+  },
+  {
+    "day": 5,
+    "category": "Traditions",
+    "question": "In the old mistletoe custom, what happened each time a couple kissed under it?",
+    "options": [
+      "They plucked off a berry, and when the berries ran out, so did the kisses",
+      "They had to sing a verse of a carol",
+      "They owed the host a penny",
+      "They were expected to marry within the year"
+    ],
+    "answer": 0,
+    "story": [
+      "In 18th and 19th-century England, kissing under the mistletoe came with a rule. Each kiss cost one berry, picked off the sprig. Once the berries were gone, the kissing was over. Washington Irving described the custom in 1820.",
+      "Why mistletoe at all? It stays green through winter, so it was linked with life and fertility long before Christmas. Exactly how it became a kissing plant is still unclear."
+    ]
+  },
+  {
+    "day": 6,
+    "category": "Santa",
+    "question": "Where does the name “Santa Claus” come from?",
+    "options": [
+      "A German phrase meaning “holy clothes”",
+      "A Norwegian king named Klaus",
+      "Sinterklaas, the Dutch name for Saint Nicholas",
+      "A department-store mascot from the 1880s"
+    ],
+    "answer": 2,
+    "story": [
+      "Today, December 6, is Saint Nicholas’ feast day. In the Netherlands he’s Sinterklaas, and Dutch children still put out shoes the night before for him to fill.",
+      "The name traveled to New York, a city with Dutch roots, and English speakers bent Sinterklaas into Santa Claus. Versions of the name were showing up in New York newspapers by the 1770s, and writers like Washington Irving helped make it stick in the early 1800s."
+    ]
+  },
+  {
+    "day": 7,
+    "category": "Decorations",
+    "question": "Why did Christmas trees suddenly catch on in Britain and America?",
+    "options": [
+      "Charles Dickens wrote one into A Christmas Carol",
+      "A drawing of Queen Victoria’s family around their tree in 1848",
+      "Timber companies ran ads in the 1840s",
+      "A law banned holly decorations"
+    ],
+    "answer": 1,
+    "story": [
+      "Decorated evergreens were a German custom. Queen Victoria’s husband, Prince Albert, was German, and the royal family put up trees at Windsor Castle.",
+      "In 1848 the Illustrated London News printed an engraving of the family around a candlelit tree, and suddenly everyone wanted one. Two years later an American magazine, Godey’s Lady’s Book, reprinted the picture with Victoria’s crown and Albert’s royal sash erased, so it looked like an ordinary American family."
+    ]
+  },
+  {
+    "day": 8,
+    "category": "Decorations",
+    "question": "What was the first tinsel made of?",
+    "options": [
+      "Shredded paper",
+      "Thin strips of glass",
+      "Real silver",
+      "Straw dyed gold"
+    ],
+    "answer": 2,
+    "story": [
+      "Around 1610 in Nuremberg, Germany, tinsel was made by hammering real silver into thin strips. It looked beautiful by candlelight, but it tarnished quickly and was expensive.",
+      "Makers switched to cheaper metals over the centuries, including lead, which the US pushed off the market in the early 1970s over health concerns. Today it’s almost all plastic."
+    ]
+  },
+  {
+    "day": 9,
+    "category": "Food",
+    "question": "Why do Christmas crackers go bang?",
+    "options": [
+      "To scare off bad luck for the new year",
+      "A London sweet-maker added a snap to sell more of his sweets",
+      "Victorian schools used them for chemistry lessons",
+      "Soldiers started it in the trenches"
+    ],
+    "answer": 1,
+    "story": [
+      "In the 1840s, London confectioner Tom Smith was selling sugared almonds wrapped in twists of paper, an idea he picked up from French bonbons. They weren’t selling well.",
+      "He added little love notes, then a strip that crackled when pulled, supposedly inspired by a log popping in his fireplace. Paper hats and trinkets came later, and eventually the sweets dropped out entirely. The bang outlived the candy."
+    ]
+  },
+  {
+    "day": 10,
+    "category": "Santa",
+    "question": "Who created Rudolph the Red-Nosed Reindeer?",
+    "options": [
+      "A department store, as a free booklet for shoppers",
+      "Gene Autry, for his 1949 song",
+      "A Norwegian folk tale",
+      "Walt Disney’s studio"
+    ],
+    "answer": 0,
+    "story": [
+      "In 1939 the Montgomery Ward department store asked one of its copywriters, Robert L. May, to write a Christmas story it could give away to customers. Executives worried at first that a red nose made people think of heavy drinkers. Names May tried included Rollo and Reginald.",
+      "The store handed out about 2.4 million copies that first year. Ten years later, May’s brother-in-law Johnny Marks turned it into the song Gene Autry made a hit."
+    ]
+  },
+  {
+    "day": 11,
+    "category": "Santa",
+    "question": "Where did Santa’s reindeer get their names?",
+    "options": [
+      "Norse gods of winter",
+      "An 1823 poem",
+      "A newspaper naming contest",
+      "Real reindeer owned by Lapland herders"
+    ],
+    "answer": 1,
+    "story": [
+      "“A Visit from St. Nicholas,” better known as “’Twas the Night Before Christmas,” was published anonymously in 1823 in a newspaper in Troy, New York. Clement Clarke Moore later claimed it. The poem gave Santa his sleigh, his chimney entrance, and eight named reindeer.",
+      "Two names have drifted since. The original said “Dunder and Blixem,” Dutch for thunder and lightning. Later printings changed them to Donder and Blitzen, and Donder eventually became Donner."
+    ]
+  },
+  {
+    "day": 12,
+    "category": "Food",
+    "question": "What helped make gingerbread houses popular?",
+    "options": [
+      "A royal baking contest in London",
+      "Builders’ guilds training apprentices",
+      "A 1950s TV cooking show",
+      "The fairy tale Hansel and Gretel"
+    ],
+    "answer": 3,
+    "story": [
+      "Gingerbread had been baked in Europe for centuries, often in fancy molded shapes. Houses are a later idea.",
+      "In 1812 the Brothers Grimm published Hansel and Gretel, with a witch’s cottage made of bread, cake, and sugar. German bakers seem to have taken the hint, and edible houses became a Christmas tradition there in the 1800s before spreading everywhere else."
+    ]
+  },
+  {
+    "day": 13,
+    "category": "Music",
+    "question": "Jingle Bells was the first song ever performed where?",
+    "options": [
+      "On the radio",
+      "In the White House",
+      "In space",
+      "At the Olympics"
+    ],
+    "answer": 2,
+    "story": [
+      "On December 16, 1965, the Gemini 6 astronauts Wally Schirra and Tom Stafford radioed Mission Control that they’d spotted an object in polar orbit, piloted by someone in a red suit. Then they played Jingle Bells on a harmonica and a few small bells they had smuggled aboard.",
+      "One more thing: the song never mentions Christmas. It was published in 1857 as “One Horse Open Sleigh.”"
+    ]
+  },
+  {
+    "day": 14,
+    "category": "Traditions",
+    "question": "What got the first Christmas card in trouble?",
+    "options": [
+      "It was printed and sent on a Sunday",
+      "It showed a small child drinking wine",
+      "It cost a week’s wages",
+      "It poked fun at the Queen"
+    ],
+    "answer": 1,
+    "story": [
+      "In 1843, Henry Cole, a busy London civil servant, had too many Christmas letters to write. So he asked artist John Callcott Horsley to design a printed card he could send instead. About 1,000 copies were made.",
+      "The center picture showed a family raising glasses in a toast, including a little child sipping from a glass of wine. Temperance campaigners were not pleased."
+    ]
+  },
+  {
+    "day": 15,
+    "category": "Music",
+    "question": "Silent Night was first performed with which instrument?",
+    "options": ["Church organ", "Violin", "Church bells", "Guitar"],
+    "answer": 3,
+    "story": [
+      "On Christmas Eve 1818, at St. Nicholas Church in Oberndorf, Austria, the young priest Joseph Mohr asked the organist Franz Xaver Gruber to write a melody for a poem he’d written, for two voices and guitar.",
+      "A popular story says mice had damaged the organ. Nobody can prove it. Nearly a century later, in 1914, soldiers on both sides sang it across the trenches during the Christmas Truce."
+    ]
+  },
+  {
+    "day": 16,
+    "category": "Decorations",
+    "question": "Who put the first electric lights on a Christmas tree?",
+    "options": [
+      "One of Thomas Edison’s business partners, in 1882",
+      "Nikola Tesla, in 1895",
+      "Queen Victoria’s electrician",
+      "General Electric, in the 1920s"
+    ],
+    "answer": 0,
+    "story": [
+      "Edward H. Johnson, a vice president of Edison’s Electric Light Company, hand-wired 80 red, white, and blue bulbs onto a tree in his New York home in 1882. It also rotated.",
+      "Before that, trees were lit with real candles, which is exactly as dangerous as it sounds. Electric strings were expensive for decades, so candles hung on in many homes well into the 1900s."
+    ]
+  },
+  {
+    "day": 17,
+    "category": "Music",
+    "question": "What was a “carol” originally?",
+    "options": [
+      "A church chant sung in Latin",
+      "A town crier’s announcement",
+      "A dance",
+      "A lullaby"
+    ],
+    "answer": 2,
+    "story": [
+      "The word comes from Old French “carole,” a ring dance where people held hands in a circle and sang as they moved.",
+      "In medieval England, carols were sung for all kinds of occasions and seasons, not only Christmas. Over time Christmas claimed them, and the dancing part quietly dropped away."
+    ]
+  },
+  {
+    "day": 18,
+    "category": "Music",
+    "question": "What is the best-selling single of all time?",
+    "options": [
+      "Bing Crosby’s White Christmas",
+      "Mariah Carey’s All I Want for Christmas Is You",
+      "Elton John’s Candle in the Wind 1997",
+      "Bobby Helms’s Jingle Bell Rock"
+    ],
+    "answer": 0,
+    "story": [
+      "Irving Berlin wrote it, and Bing Crosby sang it in the 1942 film Holiday Inn. It hit hardest with American soldiers overseas during World War II, who were homesick for exactly the kind of Christmas it describes.",
+      "Guinness World Records estimates it has sold more than 50 million copies. Elton John’s Candle in the Wind 1997 is usually listed second."
+    ]
+  },
+  {
+    "day": 19,
+    "category": "Decorations",
+    "question": "Why is the poinsettia called the poinsettia?",
+    "options": [
+      "It’s French for “little point”",
+      "Its leaves are pointed",
+      "It’s named after the first US ambassador to Mexico",
+      "A florist named Poinsette bred it"
+    ],
+    "answer": 2,
+    "story": [
+      "In Mexico the plant is called flor de Nochebuena, the Christmas Eve flower, and it was part of Christmas celebrations there long before it reached the US.",
+      "Joel Roberts Poinsett, a diplomat and amateur botanist, sent cuttings home to his greenhouses in South Carolina in the 1820s. One more surprise: the red parts aren’t petals. They’re leaves. The actual flowers are the tiny yellow buds in the middle."
+    ]
+  },
+  {
+    "day": 20,
+    "category": "Music",
+    "question": "How did The Nutcracker do at its 1892 premiere?",
+    "options": [
+      "Standing ovation, instant classic",
+      "Banned by the Tsar",
+      "Cancelled before opening night",
+      "Lukewarm reviews"
+    ],
+    "answer": 3,
+    "story": [
+      "It premiered at the Mariinsky Theatre in St. Petersburg in December 1892, on a double bill with an opera. Critics found it uneven, and Tchaikovsky’s music did better as a concert suite than the ballet did on stage.",
+      "It became a Christmas habit much later, in America. San Francisco Ballet staged the first full US production in 1944, and George Balanchine’s New York City Ballet version in 1954 turned it into an annual tradition."
+    ]
+  },
+  {
+    "day": 21,
+    "category": "Traditions",
+    "question": "When do the Twelve Days of Christmas start?",
+    "options": [
+      "December 13",
+      "December 14, ending on Christmas Day",
+      "Christmas Day",
+      "New Year’s Day"
+    ],
+    "answer": 2,
+    "story": [
+      "The twelve days run from December 25 to January 5, called Twelfth Night, ending on the eve of Epiphany on January 6. The countdown before Christmas is Advent, which is what this calendar is.",
+      "So the true love in the song is sending all those birds and drummers after Christmas, not before."
+    ]
+  },
+  {
+    "day": 22,
+    "category": "Santa",
+    "question": "Based on their antlers, Santa’s reindeer are probably…",
+    "options": [
+      "Male",
+      "Female",
+      "Too young to have antlers",
+      "Moose in disguise"
+    ],
+    "answer": 1,
+    "story": [
+      "Male reindeer shed their antlers in late autumn, after the mating season. Females keep theirs all winter and drop them in spring, around when their calves are born.",
+      "So a reindeer with a full set of antlers on Christmas Eve is most likely a female. Every picture of Santa’s team with antlers is, scientifically speaking, a team of girls."
+    ]
+  },
+  {
+    "day": 23,
+    "category": "Santa",
+    "question": "Why does the US military track Santa every Christmas Eve?",
+    "options": [
+      "A Cold War radar test",
+      "A request from President Eisenhower",
+      "A misprinted phone number in a 1955 Sears ad",
+      "A radio station contest"
+    ],
+    "answer": 2,
+    "story": [
+      "In 1955 a Sears ad printed a phone number for kids to call Santa. The number was wrong. It rang the operations hotline at the Continental Air Defense Command in Colorado Springs.",
+      "Colonel Harry Shoup answered, realized what was happening, and told his staff to give every child who called Santa’s current position. When NORAD formed in 1958, it kept the tradition going. Volunteers still answer the phones tomorrow night."
+    ]
+  },
+  {
+    "day": 24,
+    "category": "History",
+    "question": "Why is Christmas on December 25?",
+    "options": [
+      "The Bible gives the date",
+      "It was a Roman emperor’s birthday",
+      "It’s the first day of the old Hebrew calendar",
+      "Nobody knows for sure, and historians still argue about it"
+    ],
+    "answer": 3,
+    "story": [
+      "The Gospels don’t give a date. The earliest record of December 25 as Jesus’ birthday is a Roman calendar from 354 AD, which lists it for the year 336.",
+      "There are two main theories. One says the church picked a date near Roman midwinter festivals like Saturnalia and the birthday of the sun god Sol Invictus. The other says early Christians worked it out as exactly nine months after March 25, the date they believed Jesus was conceived. Both have supporters. Merry Christmas."
+    ]
+  }
+]

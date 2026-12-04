@@ -3,8 +3,9 @@ import { defineMessageUnion } from 'foldkit/message'
 import { UrlRequest } from 'foldkit/navigation'
 import { Url } from 'foldkit/url'
 
+import * as Advent from './advent'
 import { ClockReading } from './clock'
-import { Archive, Fact, FetchError, Verdict } from './domain'
+import { Archive, Fact, FetchError } from './domain'
 
 /** How a share attempt ended. */
 export const ShareOutcome = Schema.Literals([
@@ -21,8 +22,8 @@ export const Message = defineMessageUnion({
   CompletedNavigateInternal: {},
   CompletedLoadExternal: {},
   CompletedScrollToTop: {},
-  ClickedReveal: {},
-  ClickedVerdict: { verdict: Verdict },
+  ClickedChoice: { choice: Schema.Number },
+  CompletedFocusResult: {},
   ClickedShare: {},
   ClickedRetry: {},
   TickedClock: { reading: ClockReading },
@@ -36,5 +37,6 @@ export const Message = defineMessageUnion({
   ClickedReloadForUpdate: {},
   ClickedDismissUpdate: {},
   CompletedActivateUpdate: {},
+  GotAdventMessage: { message: Advent.Message },
 })
 export type Message = typeof Message.Type

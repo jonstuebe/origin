@@ -1,7 +1,7 @@
 import { Effect, Schema } from 'effect'
 import { HttpClient, HttpClientRequest } from 'effect/http'
 import { KeyValueStore } from 'effect/persistence'
-import { Command, Http } from 'foldkit'
+import { Command, Dom, Http } from 'foldkit'
 import { load, pushUrl } from 'foldkit/navigation'
 
 import { BrowserKeyValueStore } from '@effect/platform-browser'
@@ -110,6 +110,16 @@ export const ShareResult = Command.define('ShareResult', {
         onSuccess: outcome => Message.CompletedShareResult({ outcome }),
       }),
     ),
+})
+
+export const RESULT_ID = 'result'
+
+export const FocusResult = Command.define('FocusResult', {
+  messages: [Message.CompletedFocusResult],
+  execute: Dom.focus(`#${RESULT_ID}`).pipe(
+    Effect.ignore,
+    Effect.as(Message.CompletedFocusResult()),
+  ),
 })
 
 export const ActivateUpdate = Command.define('ActivateUpdate', {
