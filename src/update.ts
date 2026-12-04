@@ -4,6 +4,7 @@ import { UrlRequest } from 'foldkit/navigation'
 import { modifyFields } from 'foldkit/struct'
 import { toString as urlToString } from 'foldkit/url'
 
+import * as Advent from './advent'
 import {
   ActivateUpdate,
   FetchArchive,
@@ -42,6 +43,9 @@ export const viewedNumber = (model: Model): Option.Option<number> =>
     Edition: ({ number }) => Option.some(number),
     Archive: () => Option.none(),
     NotFound: () => Option.none(),
+    Advent: () => Option.none(),
+    AdventDay: () => Option.none(),
+    AdventArchive: () => Option.none(),
   })
 
 /** True when an edition number is a past edition the reader can open. */
@@ -94,6 +98,27 @@ const loadArchive: Step = model => {
 
 const keepModel: Step = model => ({ model })
 
+const foldAdvent = Update.foldChild({
+  update: Advent.update,
+  read: (model: Model) => Option.some(model.advent),
+  write: (model, nextAdvent) =>
+    modifyFields(model, { advent: () => nextAdvent }),
+  toParentMessage: message => Message.GotAdventMessage({ message }),
+})
+
+const foldAdventPage = Update.foldChild({
+  update: Advent.loadForPage,
+  read: (model: Model) => Option.some(model.advent),
+  write: (model, nextAdvent) =>
+    modifyFields(model, { advent: () => nextAdvent }),
+  toParentMessage: message => Message.GotAdventMessage({ message }),
+})
+
+const loadAdventPage =
+  (page: Advent.Page): Step =>
+  model =>
+    foldAdventPage(model, { page, today: model.clock.today })
+
 /** Loads whatever the current route needs that isn't loaded yet. Today's fact is always kept current. */
 export const loadForRoute: Step = model =>
   Update.combine(model, [
@@ -103,6 +128,9 @@ export const loadForRoute: Step = model =>
       Edition: ({ number }) => loadPastFact(number),
       Archive: () => loadArchive,
       NotFound: () => keepModel,
+      Advent: () => loadAdventPage(Advent.Page.Calendar()),
+      AdventDay: ({ day }) => loadAdventPage(Advent.Page.Day({ day })),
+      AdventArchive: () => loadAdventPage(Advent.Page.Archive()),
     }),
   ])
 
@@ -278,6 +306,8 @@ export const update = (model: Model, message: Message) =>
     }),
 
     CompletedActivateUpdate: () => ({ model }),
+
+    GotAdventMessage: ({ message }) => foldAdvent(model, message),
 
     FailedFetchArchive: ({ error }) => ({
       model: modifyFields(model, {

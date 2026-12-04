@@ -5,6 +5,7 @@ import { Url } from 'foldkit/url'
 
 import { BrowserKeyValueStore } from '@effect/platform-browser'
 
+import * as Advent from './advent'
 import { ClockReading, readClock } from './clock'
 import { PROGRESS_STORAGE_KEY } from './command'
 import {
@@ -31,6 +32,7 @@ export { view } from './view'
 export const Flags = Schema.Struct({
   clock: ClockReading,
   progress: Progress,
+  adventProgress: Advent.AdventProgress,
 })
 export type Flags = typeof Flags.Type
 
@@ -48,7 +50,8 @@ const savedProgress: Effect.Effect<Progress> = Effect.gen(function* () {
 export const flags: Effect.Effect<Flags> = Effect.gen(function* () {
   const clock = yield* readClock
   const progress = yield* savedProgress
-  return Flags.make({ clock, progress })
+  const adventProgress = yield* Advent.savedGuesses
+  return Flags.make({ clock, progress, adventProgress })
 })
 
 // INIT
@@ -66,4 +69,5 @@ export const init: Runtime.RoutingApplicationInit<Model, Message, Flags> = (
     progress: flags.progress,
     maybeShareOutcome: Option.none(),
     appUpdate: AppUpdate.Current(),
+    advent: Advent.init(flags.adventProgress),
   })

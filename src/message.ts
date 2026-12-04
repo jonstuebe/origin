@@ -3,6 +3,7 @@ import { defineMessageUnion } from 'foldkit/message'
 import { UrlRequest } from 'foldkit/navigation'
 import { Url } from 'foldkit/url'
 
+import * as Advent from './advent'
 import { ClockReading } from './clock'
 import { Archive, Fact, FetchError, Verdict } from './domain'
 
@@ -36,5 +37,6 @@ export const Message = defineMessageUnion({
   ClickedReloadForUpdate: {},
   ClickedDismissUpdate: {},
   CompletedActivateUpdate: {},
+  GotAdventMessage: { message: Advent.Message },
 })
 export type Message = typeof Message.Type

@@ -44,6 +44,8 @@ export default defineConfig({
         globPatterns: [
           '**/*.{js,css,html,svg,png,webmanifest}',
           '**/newsreader-latin-opsz-*.woff2',
+          '**/baloo-2-latin-wght-*.woff2',
+          '**/caveat-latin-wght-*.woff2',
         ],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],

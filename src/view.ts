@@ -3,6 +3,7 @@ import { Array, Option } from 'effect'
 import { AsyncData } from 'foldkit'
 import { Document, Html, HtmlBuilder } from 'foldkit/html'
 
+import * as Advent from './advent'
 import {
   AppUpdate,
   type ArchiveEntry,
@@ -424,6 +425,25 @@ const updateToastView = (model: Model, h: H): Html =>
     ],
   )
 
+// ADVENT
+
+const adventDocument = (page: Advent.Page, model: Model, h: H): Document => ({
+  title: Advent.documentTitle(page),
+  body: h.div(
+    [],
+    [
+      h.submodel({
+        slotId: 'advent',
+        model: model.advent,
+        view: Advent.view,
+        viewInputs: { page, today: model.clock.today },
+        toParentMessage: message => Message.GotAdventMessage({ message }),
+      }),
+      updateToastView(model, h),
+    ],
+  ),
+})
+
 // DOCUMENT
 
 const pageView = (
@@ -472,5 +492,8 @@ export const view = (model: Model, h: H): Document => {
       title: 'Origin',
       body: pageView(Option.none(), notFoundView(h), model, h),
     }),
+    Advent: () => adventDocument(Advent.Page.Calendar(), model, h),
+    AdventDay: ({ day }) => adventDocument(Advent.Page.Day({ day }), model, h),
+    AdventArchive: () => adventDocument(Advent.Page.Archive(), model, h),
   })
 }

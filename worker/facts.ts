@@ -1,4 +1,5 @@
-import { type CalendarDay, dateForEdition, toDateKey } from '../shared/edition'
+import { dateForEdition, toDateKey } from '../shared/edition'
+import { hasBegunSomewhere } from './dateGate'
 
 /** One day's fact as stored in `facts.json`, in publishing order. */
 export interface StoredFact {
@@ -20,19 +21,9 @@ export interface ArchiveEntry {
   readonly question: string
 }
 
-const HOUR_MS = 3_600_000
-const EARLIEST_UTC_OFFSET_HOURS = 14
-
-/**
- * True once the edition's date has begun somewhere on Earth. The earliest
- * time zone is UTC+14, so a date starts 14 hours before its UTC midnight.
- */
-export const isPublished = (number: number, now: number): boolean => {
-  const { year, month, day }: CalendarDay = dateForEdition(number)
-  return (
-    now >= Date.UTC(year, month - 1, day) - EARLIEST_UTC_OFFSET_HOURS * HOUR_MS
-  )
-}
+/** True once the edition's date has begun somewhere on Earth. */
+export const isPublished = (number: number, now: number): boolean =>
+  hasBegunSomewhere(dateForEdition(number), now)
 
 /** The fact for an edition, or null before launch, after the list runs out, or before it is published. */
 export const publishedFact = (

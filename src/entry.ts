@@ -2,8 +2,11 @@ import { Runtime } from 'foldkit'
 
 import '@fontsource-variable/newsreader/opsz.css'
 import '@fontsource-variable/newsreader/opsz-italic.css'
+import '@fontsource-variable/baloo-2/wght.css'
+import '@fontsource-variable/caveat/wght.css'
 
 import './styles.css'
+import './advent.css'
 import {
   Flags,
   Message,

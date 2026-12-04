@@ -1,3 +1,4 @@
+import { handleAdvent } from './advent'
 import { type StoredFact, archiveBefore, publishedFact } from './facts'
 import factsData from './facts.json'
 
@@ -53,6 +54,7 @@ const json = (
 
 export default {
   fetch(request: Request): Response {
-    return handle(request, Date.now())
+    const now = Date.now()
+    return handleAdvent(request, now) ?? handle(request, now)
   },
 }
