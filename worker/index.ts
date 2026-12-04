@@ -1,7 +1,13 @@
-import { type StoredFact, archiveBefore, publishedFact } from './facts'
+import choicesData from './choices.json'
+import {
+  type ServedFact,
+  archiveBefore,
+  publishedFact,
+  withChoices,
+} from './facts'
 import factsData from './facts.json'
 
-const FACTS: ReadonlyArray<StoredFact> = factsData
+const FACTS: ReadonlyArray<ServedFact> = withChoices(factsData, choicesData)
 const FACT_ROUTE = /^\/api\/fact\/(\d{1,6})$/
 const ARCHIVE_ROUTE = /^\/api\/archive\/(\d{1,6})$/
 
@@ -12,7 +18,7 @@ const ARCHIVE_ROUTE = /^\/api\/archive\/(\d{1,6})$/
 export const handle = (
   request: Request,
   now: number,
-  facts: ReadonlyArray<StoredFact> = FACTS,
+  facts: ReadonlyArray<ServedFact> = FACTS,
 ): Response => {
   const { pathname } = new URL(request.url)
   const factMatch = FACT_ROUTE.exec(pathname)

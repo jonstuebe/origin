@@ -1,18 +1,28 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  type ServedFact,
   type StoredFact,
   archiveBefore,
+  choicesProblems,
   isPublished,
   publishedFact,
+  withChoices,
 } from '../worker/facts'
 import { handle } from '../worker/index'
 
-const FACTS: ReadonlyArray<StoredFact> = [1, 2, 3, 4].map(n => ({
+const STORED: ReadonlyArray<StoredFact> = [1, 2, 3, 4].map(n => ({
   question: `Question ${n}?`,
   headline: `Headline ${n}.`,
   body: `Body ${n}.`,
 }))
+
+const optionsFor = (n: number) => ['a', 'b', 'c', 'd'].map(l => `${n}${l}`)
+
+const FACTS: ReadonlyArray<ServedFact> = withChoices(
+  STORED,
+  [1, 2, 3, 4].map(n => ({ options: optionsFor(n), answer: n % 4 })),
+)
 
 const HOUR = 3_600_000
 const utc = (iso: string): number => Date.parse(iso)
@@ -39,6 +49,8 @@ describe('publishedFact', () => {
       number: 2,
       date: '2026-11-06',
       question: 'Question 2?',
+      options: ['2a', '2b', '2c', '2d'],
+      answer: 2,
       headline: 'Headline 2.',
       body: 'Body 2.',
     })
@@ -68,6 +80,43 @@ describe('archiveBefore', () => {
   })
 })
 
+describe('choicesProblems', () => {
+  const entry = { options: ['a', 'b', 'c', 'd'], answer: 0 }
+
+  test('accepts one well-formed entry per fact', () => {
+    expect(choicesProblems(2, [entry, entry])).toEqual([])
+  })
+
+  test('refuses fewer entries than facts', () => {
+    expect(choicesProblems(3, [entry, entry])).toEqual([
+      'choices.json has 2 entries but facts.json has 3. Every fact needs a choices entry.',
+    ])
+  })
+
+  test('refuses malformed entries', () => {
+    const problems = choicesProblems(4, [
+      entry,
+      { options: ['a', 'b', 'c'], answer: 0 },
+      { options: ['a', 'b', 'c', 'd'], answer: 4 },
+      { options: ['a', '', 'c', 'd'], answer: 1 },
+    ])
+    expect(problems).toHaveLength(3)
+    expect(problems[0]).toContain('entry 2')
+  })
+
+  test('refuses anything but an array', () => {
+    expect(choicesProblems(1, {})).toHaveLength(1)
+  })
+})
+
+describe('withChoices', () => {
+  test('leaves out facts without choices so they are never served', () => {
+    expect(
+      withChoices(STORED, [{ options: optionsFor(1), answer: 0 }]),
+    ).toHaveLength(1)
+  })
+})
+
 describe('handle', () => {
   const now = utc('2026-11-06T06:00:00Z')
 
@@ -78,6 +127,8 @@ describe('handle', () => {
     expect(await response.json()).toMatchObject({
       number: 1,
       question: 'Question 1?',
+      options: ['1a', '1b', '1c', '1d'],
+      answer: 1,
     })
   })
 

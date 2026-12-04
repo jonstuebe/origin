@@ -1,4 +1,4 @@
-import { Array, Option } from 'effect'
+import { Array, Option, pipe } from 'effect'
 import { AsyncData, Calendar, Update } from 'foldkit'
 import { UrlRequest } from 'foldkit/navigation'
 import { modifyFields } from 'foldkit/struct'
@@ -8,6 +8,7 @@ import {
   ActivateUpdate,
   FetchArchive,
   FetchFact,
+  FocusResult,
   LoadExternal,
   NavigateInternal,
   SaveProgress,
@@ -17,14 +18,11 @@ import {
 import {
   AppUpdate,
   ArchiveAsyncData,
-  type DayProgress,
   FactAsyncData,
   type FactState,
-  type Progress,
-  type Verdict,
   dayProgress,
+  recordGuess,
   streak,
-  updateDay,
 } from './domain'
 import { todayNumber } from './edition'
 import { Message } from './message'
@@ -106,32 +104,24 @@ export const loadForRoute: Step = model =>
     }),
   ])
 
-const changeProgress = (
-  model: Model,
-  number: number,
-  change: (day: DayProgress) => DayProgress,
-): UpdateReturn => {
-  const progress: Progress = updateDay(number, change)(model.progress)
-  return {
-    model: modifyFields(model, {
-      progress: () => progress,
-      maybeShareOutcome: () => Option.none(),
+const guess = (model: Model, choice: number): UpdateReturn =>
+  pipe(
+    viewedNumber(model),
+    Option.flatMap(number => factFor(model, number)),
+    Option.flatMap(fact =>
+      recordGuess(fact.number, choice, fact.answer)(model.progress),
+    ),
+    Option.match({
+      onNone: () => ({ model }),
+      onSome: progress => ({
+        model: modifyFields(model, {
+          progress: () => progress,
+          maybeShareOutcome: () => Option.none(),
+        }),
+        commands: [SaveProgress({ progress }), FocusResult()],
+      }),
     }),
-    commands: [SaveProgress({ progress })],
-  }
-}
-
-const recordVerdict =
-  (verdict: Verdict) =>
-  (day: DayProgress): DayProgress => ({
-    isRevealed: day.isRevealed,
-    maybeVerdict: Option.some(verdict),
-  })
-
-const reveal = (day: DayProgress): DayProgress => ({
-  isRevealed: true,
-  maybeVerdict: day.maybeVerdict,
-})
+  )
 
 /** The fact shown for an edition number, if it is loaded. */
 export const factFor = (model: Model, number: number) =>
@@ -199,14 +189,8 @@ export const update = (model: Model, message: Message) =>
     CompletedScrollToTop: () => ({ model }),
     CompletedSaveProgress: () => ({ model }),
 
-    ClickedReveal: () =>
-      changeProgress(model, todayNumber(model.clock.today), reveal),
-
-    ClickedVerdict: ({ verdict }) =>
-      Option.match(viewedNumber(model), {
-        onNone: () => ({ model }),
-        onSome: number => changeProgress(model, number, recordVerdict(verdict)),
-      }),
+    ClickedChoice: ({ choice }) => guess(model, choice),
+    CompletedFocusResult: () => ({ model }),
 
     ClickedShare: () =>
       Option.match(

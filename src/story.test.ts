@@ -1,4 +1,4 @@
-import { Option } from 'effect'
+import { Option, Schema } from 'effect'
 import { Command, given, message, model, story } from 'foldkit/story'
 import { fromString } from 'foldkit/url'
 import { describe, expect, test } from 'vitest'
@@ -7,14 +7,18 @@ import {
   ActivateUpdate,
   FetchArchive,
   FetchFact,
+  FocusResult,
   SaveProgress,
   ScrollToTop,
   ShareResult,
 } from './command'
 import {
   AppUpdate,
+  DayProgress,
   FactAsyncData,
   FetchError,
+  ProgressJsonString,
+  countGuesses,
   dayProgress,
   emptyProgress,
 } from './domain'
@@ -64,34 +68,31 @@ describe('init', () => {
 })
 
 describe('today', () => {
-  test('revealing saves progress and starts the streak', () => {
+  test('guessing right saves the guess, focuses the result and starts the streak', () => {
     story(
       update,
       given(modelWith()),
-      message(Message.ClickedReveal()),
+      message(Message.ClickedChoice({ choice: 1 })),
       model(model => {
-        expect(dayProgress(model.progress, 2).isRevealed).toBe(true)
+        expect(dayProgress(model.progress, 2)).toEqual(
+          DayProgress.Guessed({ choice: 1, answer: 1 }),
+        )
+        expect(countGuesses(model.progress, 'Right')).toBe(1)
+        expect(countGuesses(model.progress, 'Missed')).toBe(0)
       }),
       Command.expectHas(SaveProgress),
-      Command.resolve(SaveProgress, Message.CompletedSaveProgress()),
-    )
-  })
-
-  test('a verdict is recorded and sharing sends spoiler-free text', () => {
-    story(
-      update,
-      given(modelWith()),
-      message(Message.ClickedReveal()),
-      Command.resolve(SaveProgress, Message.CompletedSaveProgress()),
-      message(Message.ClickedVerdict({ verdict: 'New' })),
-      Command.resolve(SaveProgress, Message.CompletedSaveProgress()),
+      Command.expectHas(FocusResult),
+      Command.resolveAll(
+        [SaveProgress, Message.CompletedSaveProgress()],
+        [FocusResult, Message.CompletedFocusResult()],
+      ),
       message(Message.ClickedShare()),
       Command.expectExact(
         ShareResult({
           text: [
             'Origin No. 2',
             fact2.question,
-            'Learned something new ✦',
+            'Guessed it ✓',
             'Streak: 1',
             'https://origin.jonstuebe.com',
           ].join('\n'),
@@ -104,6 +105,127 @@ describe('today', () => {
       model(model => {
         expect(model.maybeShareOutcome).toEqual(Option.some('Copied'))
       }),
+    )
+  })
+
+  test('guessing wrong counts as missed and shares without the answer', () => {
+    story(
+      update,
+      given(modelWith()),
+      message(Message.ClickedChoice({ choice: 3 })),
+      model(model => {
+        expect(dayProgress(model.progress, 2)).toEqual(
+          DayProgress.Guessed({ choice: 3, answer: 1 }),
+        )
+        expect(countGuesses(model.progress, 'Right')).toBe(0)
+        expect(countGuesses(model.progress, 'Missed')).toBe(1)
+      }),
+      Command.resolveAll(
+        [SaveProgress, Message.CompletedSaveProgress()],
+        [FocusResult, Message.CompletedFocusResult()],
+      ),
+      message(Message.ClickedShare()),
+      Command.expectExact(
+        ShareResult({
+          text: [
+            'Origin No. 2',
+            fact2.question,
+            'Missed it ✗',
+            'Streak: 1',
+            'https://origin.jonstuebe.com',
+          ].join('\n'),
+        }),
+      ),
+      Command.resolve(
+        ShareResult,
+        Message.CompletedShareResult({ outcome: 'Shared' }),
+      ),
+    )
+  })
+
+  test('a guess is final', () => {
+    story(
+      update,
+      given(modelWith()),
+      message(Message.ClickedChoice({ choice: 3 })),
+      Command.resolveAll(
+        [SaveProgress, Message.CompletedSaveProgress()],
+        [FocusResult, Message.CompletedFocusResult()],
+      ),
+      message(Message.ClickedChoice({ choice: 1 })),
+      Command.expectNone(),
+      model(model => {
+        expect(dayProgress(model.progress, 2)).toEqual(
+          DayProgress.Guessed({ choice: 3, answer: 1 }),
+        )
+      }),
+    )
+  })
+
+  test('a guess before the fact loads is ignored', () => {
+    story(
+      update,
+      given(modelWith({ todayFact: FactAsyncData.Loading() })),
+      message(Message.ClickedChoice({ choice: 0 })),
+      Command.expectNone(),
+      model(model => {
+        expect(model.progress).toEqual(emptyProgress)
+      }),
+    )
+  })
+
+  test('legacy progress decodes, can’t be re-guessed, and counts toward the streak', () => {
+    const legacy = Schema.decodeSync(ProgressJsonString)(
+      JSON.stringify({
+        days: {
+          '1': {
+            isRevealed: true,
+            maybeVerdict: { _tag: 'Some', value: 'Knew' },
+          },
+        },
+      }),
+    )
+    story(
+      update,
+      given(
+        modelWith({
+          route: AppRoute.Edition({ number: 1 }),
+          pastFact: FactAsyncData.Success({ data: fact1 }),
+          progress: legacy,
+        }),
+      ),
+      message(Message.ClickedChoice({ choice: 0 })),
+      Command.expectNone(),
+      message(Message.ChangedUrl({ url: url('/') })),
+      Command.resolve(ScrollToTop, Message.CompletedScrollToTop()),
+      message(Message.ClickedChoice({ choice: 2 })),
+      Command.resolveAll(
+        [SaveProgress, Message.CompletedSaveProgress()],
+        [FocusResult, Message.CompletedFocusResult()],
+      ),
+      model(model => {
+        expect(dayProgress(model.progress, 1)).toEqual(
+          DayProgress.LegacyRevealed(),
+        )
+        expect(countGuesses(model.progress, 'Right')).toBe(0)
+        expect(countGuesses(model.progress, 'Missed')).toBe(1)
+      }),
+      message(Message.ClickedShare()),
+      Command.expectExact(
+        ShareResult({
+          text: [
+            'Origin No. 2',
+            fact2.question,
+            'Missed it ✗',
+            'Streak: 2',
+            'https://origin.jonstuebe.com',
+          ].join('\n'),
+        }),
+      ),
+      Command.resolve(
+        ShareResult,
+        Message.CompletedShareResult({ outcome: 'Copied' }),
+      ),
     )
   })
 
@@ -209,7 +331,7 @@ describe('navigation', () => {
     )
   })
 
-  test('a verdict on a past edition is recorded against that edition', () => {
+  test('a guess on a past edition is recorded against that edition', () => {
     story(
       update,
       given(
@@ -218,14 +340,17 @@ describe('navigation', () => {
           pastFact: FactAsyncData.Success({ data: fact1 }),
         }),
       ),
-      message(Message.ClickedVerdict({ verdict: 'Knew' })),
+      message(Message.ClickedChoice({ choice: 0 })),
       model(model => {
-        expect(dayProgress(model.progress, 1).maybeVerdict).toEqual(
-          Option.some('Knew'),
+        expect(dayProgress(model.progress, 1)).toEqual(
+          DayProgress.Guessed({ choice: 0, answer: 0 }),
         )
-        expect(dayProgress(model.progress, 1).isRevealed).toBe(false)
+        expect(dayProgress(model.progress, 2)).toEqual(DayProgress.Untouched())
       }),
-      Command.resolve(SaveProgress, Message.CompletedSaveProgress()),
+      Command.resolveAll(
+        [SaveProgress, Message.CompletedSaveProgress()],
+        [FocusResult, Message.CompletedFocusResult()],
+      ),
     )
   })
 })

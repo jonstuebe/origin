@@ -5,7 +5,9 @@ import { cloudflare } from '@cloudflare/vite-plugin'
 import { foldkit } from '@foldkit/vite-plugin'
 
 import { RUNWAY_WARNING_DAYS, editionNumberFor } from './shared/edition.ts'
+import choices from './worker/choices.json' with { type: 'json' }
 import facts from './worker/facts.json' with { type: 'json' }
+import { choicesProblems } from './worker/facts.ts'
 
 const BACKGROUND = '#FFFFFF'
 
@@ -14,6 +16,7 @@ export default defineConfig({
     foldkit(),
     cloudflare(),
     factRunway(),
+    choicesCheck(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -88,6 +91,20 @@ function factRunway(): Plugin {
         this.warn(
           `Only ${Math.max(0, left)} facts left after today (${facts.length} in worker/facts.json). Add more before readers see "Back tomorrow".`,
         )
+      }
+    },
+  }
+}
+
+/** Fails the build when a fact has no well-formed multiple-choice entry in `worker/choices.json`. */
+function choicesCheck(): Plugin {
+  return {
+    name: 'origin:choices-check',
+    apply: 'build',
+    buildStart() {
+      const problems = choicesProblems(facts.length, choices)
+      if (problems.length > 0) {
+        this.error(problems.join('\n'))
       }
     },
   }

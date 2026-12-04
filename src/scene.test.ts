@@ -1,8 +1,9 @@
-import { Option } from 'effect'
 import {
   Command,
+  all,
   click,
   expect,
+  expectAll,
   given,
   inside,
   role,
@@ -11,10 +12,16 @@ import {
 } from 'foldkit/scene'
 import { describe, test } from 'vitest'
 
-import { ActivateUpdate, SaveProgress, ShareResult } from './command'
+import {
+  ActivateUpdate,
+  FocusResult,
+  SaveProgress,
+  ShareResult,
+} from './command'
 import {
   AppUpdate,
   ArchiveAsyncData,
+  DayProgress,
   FactAsyncData,
   FetchError,
 } from './domain'
@@ -23,39 +30,93 @@ import { archiveOnNov6, fact1, fact2, modelWith } from './main.fixture'
 import { AppRoute } from './route'
 
 describe('today', () => {
-  test('shows the question and hides the answer until revealed', () => {
+  test('shows four choices and hides the answer until a guess', () => {
     scene(
       { update, view },
       given(modelWith()),
       expect(role('heading', { name: fact2.question })).toExist(),
+      expect(role('group', { name: fact2.question })).toExist(),
+      inside(
+        role('group', { name: fact2.question }),
+        expectAll(all.role('button')).toHaveCount(4),
+      ),
+      expect(
+        role('button', {
+          name: 'B: It blocked mud “dashed” up by horses’ hooves',
+        }),
+      ).toBeEnabled(),
       expect(text('Take a guess before you look.')).toExist(),
       expect(text(fact2.headline)).toBeAbsent(),
-      click(role('button', { name: 'Reveal the answer' })),
-      Command.resolve(SaveProgress, Message.CompletedSaveProgress()),
-      expect(text(fact2.headline)).toExist(),
-      expect(role('button', { name: 'Reveal the answer' })).toBeAbsent(),
-      expect(role('button', { name: 'Share today’s result' })).toBeAbsent(),
     )
   })
 
-  test('picking a verdict marks it and offers sharing', () => {
+  test('a right guess marks it, reveals the answer and offers sharing', () => {
     scene(
       { update, view },
       given(modelWith()),
-      click(role('button', { name: 'Reveal the answer' })),
-      Command.resolve(SaveProgress, Message.CompletedSaveProgress()),
-      click(role('button', { name: 'I knew it' })),
-      Command.resolve(SaveProgress, Message.CompletedSaveProgress()),
-      expect(role('button', { name: 'I knew it' })).toHaveAttr(
-        'aria-pressed',
-        'true',
+      click(
+        role('button', {
+          name: 'B: It blocked mud “dashed” up by horses’ hooves',
+        }),
       ),
+      Command.resolveAll(
+        [SaveProgress, Message.CompletedSaveProgress()],
+        [FocusResult, Message.CompletedFocusResult()],
+      ),
+      expect(text('Right.')).toExist(),
+      expect(text(fact2.headline)).toExist(),
+      expect(text('Take a guess before you look.')).toBeAbsent(),
+      expect(
+        role('button', {
+          name: 'B: It blocked mud “dashed” up by horses’ hooves (your guess, the answer)',
+        }),
+      ).toBeDisabled(),
+      expect(
+        role('button', {
+          name: 'A: Early speedometers looked like a row of dashes',
+        }),
+      ).toBeDisabled(),
       expect(role('button', { name: 'Share today’s result' })).toExist(),
       inside(
         role('region', { name: 'Your stats' }),
         expect(text('1 day streak')).toExist(),
-        expect(text('1 already knew')).toExist(),
+        expect(text('1 right')).toExist(),
+        expect(text('0 missed')).toExist(),
         expect(text('Next in 03:04:09')).toExist(),
+      ),
+    )
+  })
+
+  test('a wrong guess shows the answer letter and both marks', () => {
+    scene(
+      { update, view },
+      given(modelWith()),
+      click(
+        role('button', {
+          name: 'D: Drivers could “dash” a glance at it while moving',
+        }),
+      ),
+      Command.resolveAll(
+        [SaveProgress, Message.CompletedSaveProgress()],
+        [FocusResult, Message.CompletedFocusResult()],
+      ),
+      expect(text('Not quite.')).toExist(),
+      expect(text('It was B.', { exact: false })).toExist(),
+      expect(
+        role('button', {
+          name: 'D: Drivers could “dash” a glance at it while moving (your guess)',
+        }),
+      ).toHaveClass('is-wrong'),
+      expect(
+        role('button', {
+          name: 'B: It blocked mud “dashed” up by horses’ hooves (the answer)',
+        }),
+      ).toHaveClass('is-right'),
+      expect(text('The answer')).toExist(),
+      inside(
+        role('region', { name: 'Your stats' }),
+        expect(text('0 right')).toExist(),
+        expect(text('1 missed')).toExist(),
       ),
     )
   })
@@ -98,7 +159,7 @@ describe('today', () => {
 })
 
 describe('past editions', () => {
-  test('show the answer straight away with links back', () => {
+  test('an unguessed one is playable, with links back', () => {
     scene(
       { update, view },
       given(
@@ -108,13 +169,40 @@ describe('past editions', () => {
         }),
       ),
       expect(role('heading', { name: fact1.question })).toExist(),
+      expect(text(fact1.headline)).toBeAbsent(),
+      click(role('button', { name: /^A: Sailors counted knots/ })),
+      Command.resolveAll(
+        [SaveProgress, Message.CompletedSaveProgress()],
+        [FocusResult, Message.CompletedFocusResult()],
+      ),
       expect(text(fact1.headline)).toExist(),
+      expect(role('button', { name: 'Share this one' })).toExist(),
       expect(role('link', { name: 'Back to archives' })).toHaveAttr(
         'href',
         '/archive',
       ),
       expect(text('No. 1')).toExist(),
       expect(text('November 5')).toExist(),
+    )
+  })
+
+  test('one revealed before guessing existed shows the answer without a guess', () => {
+    scene(
+      { update, view },
+      given(
+        modelWith({
+          route: AppRoute.Edition({ number: 1 }),
+          pastFact: FactAsyncData.Success({ data: fact1 }),
+          progress: { days: { '1': DayProgress.LegacyRevealed() } },
+        }),
+      ),
+      expect(text(fact1.headline)).toExist(),
+      expect(text('Right.')).toBeAbsent(),
+      expect(
+        role('button', {
+          name: /^A: Sailors counted knots.* \(the answer\)$/,
+        }),
+      ).toBeDisabled(),
     )
   })
 
@@ -154,7 +242,7 @@ test('share outcome shows a toast', () => {
     given(
       modelWith({
         progress: {
-          days: { '2': { isRevealed: true, maybeVerdict: Option.some('New') } },
+          days: { '2': DayProgress.Guessed({ choice: 0, answer: 1 }) },
         },
       }),
     ),
@@ -165,6 +253,55 @@ test('share outcome shows a toast', () => {
     ),
     expect(text('Copied')).toExist(),
   )
+})
+
+describe('Advent note', () => {
+  const december3 = {
+    today: { year: 2026, month: 12, day: 3 },
+    secondsUntilMidnight: 60,
+  }
+
+  test('shows in December with a link to the calendar', () => {
+    scene(
+      { update, view },
+      given(
+        modelWith({ clock: december3, todayFact: FactAsyncData.Loading() }),
+      ),
+      inside(
+        role('complementary', { name: 'Seasonal' }),
+        expect(
+          text('The Advent calendar is open. Pocket 3 is waiting.'),
+        ).toExist(),
+        expect(role('link', { name: 'Open Advent' })).toHaveAttr(
+          'href',
+          '/advent',
+        ),
+      ),
+    )
+  })
+
+  test('shows on past editions too', () => {
+    scene(
+      { update, view },
+      given(
+        modelWith({
+          clock: december3,
+          route: AppRoute.Edition({ number: 1 }),
+          pastFact: FactAsyncData.Success({ data: fact1 }),
+        }),
+      ),
+      expect(role('link', { name: 'Open Advent' })).toExist(),
+    )
+  })
+
+  test('is hidden in November', () => {
+    scene(
+      { update, view },
+      given(modelWith()),
+      expect(role('complementary', { name: 'Seasonal' })).toBeAbsent(),
+      expect(role('link', { name: 'Open Advent' })).toBeAbsent(),
+    )
+  })
 })
 
 describe('update toast', () => {

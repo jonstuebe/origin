@@ -4,7 +4,7 @@ import { UrlRequest } from 'foldkit/navigation'
 import { Url } from 'foldkit/url'
 
 import { ClockReading } from './clock'
-import { Archive, Fact, FetchError, Verdict } from './domain'
+import { Archive, Fact, FetchError } from './domain'
 
 /** How a share attempt ended. */
 export const ShareOutcome = Schema.Literals([
@@ -21,8 +21,8 @@ export const Message = defineMessageUnion({
   CompletedNavigateInternal: {},
   CompletedLoadExternal: {},
   CompletedScrollToTop: {},
-  ClickedReveal: {},
-  ClickedVerdict: { verdict: Verdict },
+  ClickedChoice: { choice: Schema.Number },
+  CompletedFocusResult: {},
   ClickedShare: {},
   ClickedRetry: {},
   TickedClock: { reading: ClockReading },
