@@ -3,6 +3,7 @@ import { Command, given, message, model, story } from 'foldkit/story'
 import { fromString } from 'foldkit/url'
 import { describe, expect, test } from 'vitest'
 
+import { emptyAdventProgress } from './advent'
 import {
   ActivateUpdate,
   FetchArchive,
@@ -45,7 +46,11 @@ const url = (path: string) =>
 describe('init', () => {
   test('loads today’s fact on the home page', () => {
     const init_ = init(
-      { clock: clockOnNov6, progress: emptyProgress },
+      {
+        clock: clockOnNov6,
+        progress: emptyProgress,
+        adventProgress: emptyAdventProgress,
+      },
       url('/'),
     )
     expect(init_.model.todayFact._tag).toBe('Loading')
@@ -56,7 +61,11 @@ describe('init', () => {
 
   test('loads today’s fact and the past one on an edition page', () => {
     const init_ = init(
-      { clock: clockOnNov6, progress: emptyProgress },
+      {
+        clock: clockOnNov6,
+        progress: emptyProgress,
+        adventProgress: emptyAdventProgress,
+      },
       url('/no/1'),
     )
     expect(init_.model.route).toEqual(AppRoute.Edition({ number: 1 }))

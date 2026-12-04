@@ -68,16 +68,37 @@ Each choices entry has:
 
 Never reorder or edit published entries in either file: numbers, dates and readers' saved guesses are tied to position.
 
+## Christmas Origin (Advent)
+
+A felt Advent calendar at **/advent**: one pocket a day from December 1 to 24, 2026. Readers pick one of four answers, then read the story behind the tradition. It lives in the same site and PWA as the daily fact (see [ADR 0003](docs/adr/0003-seasonal-sections-in-the-same-site.md)).
+
+- Content lives in `worker/advent-2026.json`, server only, one entry per day: `{ day, category, question, options: [4], answer, story: [paragraphs] }`. `answer` is the index of the right option. Use curly quotes and apostrophes, as in `facts.json`.
+- Pockets open by the reader’s local date: in December, days 1 to the date (up to 24); in January, all 24; otherwise none. The Worker gate is the real protection: a pocket is served only once its December date has begun somewhere on Earth (UTC+14 first), the same rule as daily facts.
+- Guesses are final and saved in `localStorage` under `origin:advent:2026`, apart from the daily fact’s `origin:v1`.
+- Pages: `/advent` (today’s pocket, or the newest open one), `/advent/:day`, `/advent/archive`.
+- The client is a Foldkit Submodel in `src/advent/`; its styles are in `src/advent.css`, all scoped under `.advent`, light-only by design. Fonts are Baloo 2 and Caveat from `@fontsource-variable`, precached for offline use.
+
+| Route                  | Returns                                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------------------- |
+| `GET /api/advent/:day` | `{ year, day, date, category, question, options, answer, story }`; 404 until the day has begun |
+| `GET /api/advent`      | `{ year, entries: [{ day, category, question }] }` for every pocket that has opened            |
+
 ## Structure
 
 ```
 shared/edition.ts    launch date, edition number <-> date
+shared/advent.ts     Advent year, pockets open on a date
 worker/
-  index.ts           the two API routes
+  index.ts           the fact routes; hands /api/advent to advent.ts
+  dateGate.ts        "has this date begun anywhere?" (UTC+14)
   facts.ts           publish gate, archive listing
   facts.json         every fact (server only)
   choices.json       four options + answer per fact, same order (server only)
+  advent.ts          the Advent routes and gate
+  advent-2026.json   every Advent pocket (server only)
 src/                 Foldkit app
+  advent/            Christmas Origin Submodel (model, update, view, commands, tests)
+  advent.css         felt styles, scoped under .advent
   entry.ts           boots the runtime, fonts, service worker
   main.ts            Flags (clock + saved progress) and init
   model.ts           Model schema
@@ -91,6 +112,6 @@ src/                 Foldkit app
   season.ts          December Advent note
   route.ts           /, /archive, /no/:number
   *.test.ts          story (update) and scene (view) tests
-tests/worker.test.ts Worker tests
+tests/*.test.ts      Worker tests (facts and Advent gates)
 scripts/make-icons.mjs  renders public/icons from public/favicon.svg (needs Playwright)
 ```

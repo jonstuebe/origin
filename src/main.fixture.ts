@@ -1,5 +1,6 @@
 import { Option } from 'effect'
 
+import * as Advent from './advent'
 import { type ClockReading } from './clock'
 import {
   AppUpdate,
@@ -74,4 +75,5 @@ export const modelWith = (
     progress: overrides.progress ?? emptyProgress,
     maybeShareOutcome: Option.none(),
     appUpdate: overrides.appUpdate ?? AppUpdate.Current(),
+    advent: Advent.init(Advent.emptyAdventProgress),
   })
