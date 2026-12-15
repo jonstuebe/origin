@@ -148,5 +148,755 @@
     "question": "Why is “pound” abbreviated lb?",
     "headline": "It’s Latin.",
     "body": "The Roman unit of weight was the libra, from the word for scales. “Pound” comes from the Latin phrase libra pondo, “a pound by weight.” English kept “pound” from one half and the abbreviation lb from the other — and the £ sign is a fancy L for libra too."
+  },
+  {
+    "question": "Why is the color pink called pink?",
+    "headline": "It’s named after a flower.",
+    "body": "Pinks are garden flowers related to carnations, with ragged petals that may have been named for their “pinked” or zigzag edges, as with pinking shears. The flower’s name came first, and by the late 1600s it was used for the color."
+  },
+  {
+    "question": "Why are bananas curved?",
+    "headline": "They grow against gravity.",
+    "body": "Bananas start out pointing down under the weight of the bunch. Then, as they grow, they bend upward against gravity, a habit called negative geotropism. The result is the familiar curve."
+  },
+  {
+    "question": "Why is red tape called red tape?",
+    "headline": "It was real tape, and it was red.",
+    "body": "For centuries, English officials and lawyers tied up bundles of papers with red or pinkish ribbon. Getting anything done meant waiting for someone to untie it. By the 1800s, writers like Charles Dickens were using it as a jab at bureaucracy."
+  },
+  {
+    "question": "Why does mint make your mouth feel cold?",
+    "headline": "It tricks your cold sensors.",
+    "body": "Menthol switches on TRPM8, the same nerve receptor that responds to cool temperatures. Your mouth hasn’t changed temperature at all, but your brain gets the message “cold.” A sip of cool water afterward feels even icier."
+  },
+  {
+    "question": "Why is a person who tears up the rules called a maverick?",
+    "headline": "A rancher didn’t brand his cattle.",
+    "body": "Samuel Maverick was a Texas lawyer and landowner in the 1800s who left his calves unbranded. Neighbors called any stray without a mark “a Maverick,” and the word moved on to people who don’t belong to any herd."
+  },
+  {
+    "question": "Why does “Ye Olde Shoppe” say “ye”?",
+    "headline": "It’s a “the” in disguise.",
+    "body": "English once had a letter called thorn, þ, for the “th” sound. In handwriting it came to look like a y, and many printers’ sets had no thorn, so they used y instead. “Ye” was always meant to be read as “the.”"
+  },
+  {
+    "question": "Why is a dandelion called a dandelion?",
+    "headline": "It has lion’s teeth.",
+    "body": "The name comes from the French dent de lion, “lion’s tooth,” for the plant’s jagged leaves. Modern French prefers a blunter name, pissenlit, which means “wet the bed” and nods to its use as a diuretic."
+  },
+  {
+    "question": "Why was “nice” once an insult?",
+    "headline": "It meant ignorant.",
+    "body": "“Nice” comes from the Latin nescius, “not knowing.” In the 1300s, calling someone nice meant they were foolish. Over the centuries it drifted through “fussy,” “delicate” and “precise” before settling on “pleasant” in the 1700s."
+  },
+  {
+    "question": "Why is khaki called khaki?",
+    "headline": "It means dusty.",
+    "body": "Khaki comes from a Persian word for dust or earth, by way of Urdu. In the 1840s, a British unit in India swapped bright uniforms for ones dyed the color of the ground, which were cooler and harder to spot."
+  },
+  {
+    "question": "Why is tomato ketchup called ketchup?",
+    "headline": "It started as fish sauce.",
+    "body": "The name most likely comes from a Hokkien Chinese word for a fermented fish sauce, something like kê-tsiap. British traders met it in Southeast Asia and tried to copy it at home with mushrooms, walnuts and anchovies. Tomatoes joined in the 1800s."
+  },
+  {
+    "question": "Where did neckties come from?",
+    "headline": "The French liked the soldiers’ scarves.",
+    "body": "In the 1600s, Croatian soldiers serving in France wore knotted cloths around their necks. Fashionable Parisians copied them and called the look a cravate, from a word for “Croat.” The modern necktie is its descendant."
+  },
+  {
+    "question": "Why is the gym called a gymnasium?",
+    "headline": "You went there naked.",
+    "body": "Greek athletes trained without clothes, and the Greek gymnos means naked. A gymnasion was a place to exercise that way. It was also a place for talk and teaching, which is why a Gymnasium in Germany is a school."
+  },
+  {
+    "question": "What was bubble wrap meant to be?",
+    "headline": "Wallpaper.",
+    "body": "In 1957, inventors Alfred Fielding and Marc Chavannes sealed two shower curtains together, trapping air bubbles between them, and tried to sell it as textured wallpaper. It flopped. Around 1960, IBM began using it to protect computers in the mail."
+  },
+  {
+    "question": "Why is Wikipedia’s “wiki” called that?",
+    "headline": "It’s from an airport bus.",
+    "body": "Wiki wiki means “very quick” in Hawaiian. Programmer Ward Cunningham remembered the Wiki Wiki Shuttle at the Honolulu airport when he needed a name for his fast, editable website in 1995."
+  },
+  {
+    "question": "Why is a marathon 26.2 miles?",
+    "headline": "It suited the royal family.",
+    "body": "Early marathons were only roughly 25 miles. For the 1908 London Olympics, the route ran from Windsor Castle to the royal box in the stadium: 26 miles, 385 yards. That odd distance became the official standard in 1921."
+  },
+  {
+    "question": "Why is a sworn enemy or competitor called a rival?",
+    "headline": "Rivals shared a river.",
+    "body": "The Latin rivalis meant someone who used the same stream as you. Neighbors who share water tend to argue about it, and the word slid from “person across the brook” to “person you’re competing with.”"
+  },
+  {
+    "question": "Why is cheddar cheese sometimes orange?",
+    "headline": "It’s dyed.",
+    "body": "Milk from grass-fed cows can be slightly golden, which people took as a sign of quality. English cheesemakers who had skimmed off the cream began adding color to hide it. Most orange cheddar today gets its shade from annatto seeds."
+  },
+  {
+    "question": "Why is a school called a school?",
+    "headline": "It’s from the Greek for free time.",
+    "body": "The Greek skholē meant leisure. For people with time to spare, the ideal way to spend it was in discussion and learning, so the word moved to the talks themselves and then to the place where they happened. Students may disagree."
+  },
+  {
+    "question": "Why is an official vote called a ballot?",
+    "headline": "It was a little ball.",
+    "body": "In Venice, people voted by dropping small balls into a box or urn. The Italian word for one was ballotta, “little ball.” The same habit survives in “blackball,” from the dark ball that could keep someone out of a club."
+  },
+  {
+    "question": "Why is engine power measured in horsepower?",
+    "headline": "It was a sales pitch.",
+    "body": "James Watt needed to explain his steam engines to people who used horses to do the same work. He worked out how much a strong horse could lift in a minute and set one horsepower at 33,000 foot-pounds. It was a generous estimate."
+  },
+  {
+    "question": "Why is a karaoke bar called that?",
+    "headline": "It means “empty orchestra.”",
+    "body": "Japanese kara means empty, the same kara as in karate, “empty hand.” Oke is short for ōkesutora, borrowed from the English “orchestra.” The band is there, but the singer’s spot is empty."
+  },
+  {
+    "question": "Why do the British give December 26 the name Boxing Day?",
+    "headline": "It’s about gift boxes, not fists.",
+    "body": "The likeliest explanation is the “Christmas box,” a gift of money or goods that British employers and households gave to servants and tradespeople, often the day after Christmas. By the 1830s the day had taken the name."
+  },
+  {
+    "question": "What was a “computer” before it was a machine?",
+    "headline": "A person.",
+    "body": "From the 1600s, a computer was someone who did calculations for a living. Teams of them, many of them women, worked out star positions, artillery tables and flight paths. When machines took over the job, they took the title as well."
+  },
+  {
+    "question": "Why is a dark outline portrait called a silhouette?",
+    "headline": "It mocked a stingy minister.",
+    "body": "Étienne de Silhouette was France’s finance minister in 1759, and his penny-pinching made him a target. Cheap things were said to be à la Silhouette, and the name stuck to the cheapest kind of portrait: a shadow cut out of black paper."
+  },
+  {
+    "question": "Why do cats’ eyes shine in the dark?",
+    "headline": "They have built-in mirrors.",
+    "body": "Behind a cat’s retina is a reflective layer called the tapetum lucidum, “bright tapestry.” It bounces light back for a second chance at being seen. Humans don’t have one, so our flash photos show red eyes instead."
+  },
+  {
+    "question": "Why is a teddy bear called a teddy bear?",
+    "headline": "A president refused to shoot.",
+    "body": "On a 1902 hunting trip in Mississippi, Theodore “Teddy” Roosevelt declined to shoot a bear that had been tied up for him. A cartoon made the moment famous, and a Brooklyn candy shop owner began selling stuffed “Teddy’s bears.”"
+  },
+  {
+    "question": "What does “Auld Lang Syne” mean?",
+    "headline": "Old long since.",
+    "body": "It’s Scots, and roughly means “times long past” or “for old times’ sake.” Robert Burns sent the words to a music collection in 1788, saying he’d taken them down from an old man. Bandleader Guy Lombardo’s broadcasts later helped tie it to New Year’s Eve."
+  },
+  {
+    "question": "Why is January called January?",
+    "headline": "It’s named for a god with two faces.",
+    "body": "Janus was the Roman god of doorways, gates and beginnings. He was shown with two faces, one looking back and one looking forward, which makes him a fitting host for the first month of the year."
+  },
+  {
+    "question": "Why is a golf ball covered in dimples?",
+    "headline": "Scuffed balls flew farther.",
+    "body": "Golfers in the 1800s noticed that battered old balls traveled farther than smooth new ones. The bumps stir up a thin layer of turbulent air that clings to the ball, which shrinks the drag behind it. A dimpled ball goes roughly twice as far as a smooth one."
+  },
+  {
+    "question": "Why is a collection of songs called an album?",
+    "headline": "It was a book you could open.",
+    "body": "Early 78 rpm records held only a few minutes a side, so longer works came as several discs in bound sleeves, like a photo album. When the long-playing record fit it all on one disc, people still called it an album."
+  },
+  {
+    "question": "Why do we say someone “stole my thunder”?",
+    "headline": "Someone actually did.",
+    "body": "Playwright John Dennis came up with a new way of making thunder sounds for his 1709 play. The play closed early, but he soon heard his effect in a production of Macbeth and raged that they had stolen his thunder."
+  },
+  {
+    "question": "Why is sudden, wild fear called panic?",
+    "headline": "Blame the god Pan.",
+    "body": "The Greeks believed Pan, the goat-legged god of wild places, caused the sudden, unexplained terror that could seize herds and travelers in lonely spots. They called it panikon deima, “fear of Pan.”"
+  },
+  {
+    "question": "Why is being very drunk called “three sheets to the wind”?",
+    "headline": "Sheets aren’t sails.",
+    "body": "On a ship, a sheet is a rope that controls a sail. If it comes loose, it’s “in the wind,” and the sail flaps uselessly. With three of them loose, the ship lurches around like a sailor after a long night ashore."
+  },
+  {
+    "question": "Why are dalmatians firehouse dogs?",
+    "headline": "They came with the horses.",
+    "body": "Dalmatians were bred and trained to run alongside carriages. When fire engines were pulled by horses, the dogs cleared the way, kept the horses calm and guarded the stable. Engines replaced the horses, but the dogs stayed on."
+  },
+  {
+    "question": "Why is extra money for a waiter called a tip?",
+    "headline": "Acronyms like that are almost always invented later.",
+    "body": "The story says coffeehouses had boxes marked “T.I.P.” But “tip” was thieves’ slang for handing something over by the 1600s, and words made from initials were very rare before the 1900s. It’s a neat explanation made up long after the fact."
+  },
+  {
+    "question": "Where was the Caesar salad invented?",
+    "headline": "Mexico.",
+    "body": "Caesar Cardini, an Italian immigrant, ran a restaurant in Tijuana that was popular with Americans escaping Prohibition. The usual story is that he threw the salad together from what was left in the kitchen on a busy Fourth of July in 1924."
+  },
+  {
+    "question": "Why is a lord called a lord?",
+    "headline": "He looked after the bread.",
+    "body": "Old English hlāfweard meant “loaf-guardian,” the one in charge of a household’s bread. Centuries of quick talking wore it down to “lord.” “Lady” comes from hlǣfdige, probably “loaf-kneader.”"
+  },
+  {
+    "question": "Why do zebras have stripes?",
+    "headline": "Flies struggle to land on them.",
+    "body": "Lions don’t seem especially fooled by stripes. But experiments, including one that dressed horses in striped coats, found that biting flies often fail to land on stripes. In zebra country, those flies carry deadly diseases."
+  },
+  {
+    "question": "Why is icy Greenland called Greenland?",
+    "headline": "It was good advertising.",
+    "body": "According to the Icelandic sagas, Erik the Red was exiled from Iceland and explored the huge island to the west in the 980s. He called it Greenland because he thought people would be more eager to go there if it had an attractive name."
+  },
+  {
+    "question": "What makes the smell of rain on dry ground?",
+    "headline": "Mostly bacteria.",
+    "body": "The earthy note comes from geosmin, made by soil bacteria and thrown into the air when drops hit the ground. Plant oils that build up in dry spells add to it. People can smell geosmin at just a few parts per trillion."
+  },
+  {
+    "question": "Why is a bonfire called a bonfire?",
+    "headline": "It was a fire of bones.",
+    "body": "It has nothing to do with the French bon, “good.” In the 1400s it was spelled banefire, a “bone fire,” for open-air fires in which bones were burned, often at midsummer festivals."
+  },
+  {
+    "question": "Why is the dollar called the dollar?",
+    "headline": "It’s named after a valley.",
+    "body": "In the 1500s, silver coins were minted from mines at Joachimsthal, “Joachim’s valley,” in what is now Czechia. The coins were called Joachimsthalers, then thalers. Dutch and English speakers turned that into “dollar.”"
+  },
+  {
+    "question": "Why do barber poles have red stripes?",
+    "headline": "Barbers used to draw blood.",
+    "body": "In the Middle Ages, barbers also pulled teeth, set bones and bled customers, a standard treatment for many illnesses. Red is usually said to stand for blood and white for bandages, and the pole for the stick patients gripped."
+  },
+  {
+    "question": "Why is Google called Google?",
+    "headline": "It’s a spelling mistake.",
+    "body": "The founders wanted to suggest an enormous amount of information, so they liked “googol,” the number 1 followed by 100 zeros. The story goes that a fellow student typed it wrong when checking whether the web address was free."
+  },
+  {
+    "question": "Why do we call men “guys”?",
+    "headline": "Blame Guy Fawkes.",
+    "body": "After the failed plot to blow up Parliament in 1605, the British burned ragged dummies of Guy Fawkes every November 5. A “guy” became a word for a shabby-looking man, then in America for any man, and now for almost anyone."
+  },
+  {
+    "question": "Why is whiskey called whiskey?",
+    "headline": "It means “water of life.”",
+    "body": "Monks called distilled alcohol aqua vitae, Latin for “water of life.” In Gaelic, that became uisge beatha. English speakers kept only the first part and bent it into “whiskey,” so the name now just means “water.”"
+  },
+  {
+    "question": "Why does Swiss cheese have holes?",
+    "headline": "Bacteria, plus a bit of hay.",
+    "body": "Bacteria in the cheese give off carbon dioxide, which collects in bubbles. In 2015, Swiss researchers found that tiny flecks of hay in the milk give the bubbles a place to start. Cleaner modern milking has meant fewer holes."
+  },
+  {
+    "question": "Why is a turkey called a turkey?",
+    "headline": "It’s a case of mistaken identity.",
+    "body": "Europeans already knew a bird called the turkey-cock, probably guinea fowl brought in by way of Turkish trade. When the big American bird arrived in the 1500s, it got the same name. In Turkey, meanwhile, it’s called hindi, as if it came from India."
+  },
+  {
+    "question": "What was Play-Doh first used for?",
+    "headline": "Cleaning walls.",
+    "body": "Coal furnaces left soot on wallpaper, and a Cincinnati company sold a soft putty to roll it off. As homes switched to cleaner heat, sales sank. Then a teacher found that children loved to model with it, and in the 1950s it was relaunched as a toy."
+  },
+  {
+    "question": "Why is drawing unfair voting districts called gerrymandering?",
+    "headline": "One looked like a salamander.",
+    "body": "In 1812, Massachusetts governor Elbridge Gerry signed a bill creating a district with a long, twisting shape. A newspaper cartoon gave it claws and wings and named it the “Gerry-mander.”"
+  },
+  {
+    "question": "Why is Wall Street called Wall Street?",
+    "headline": "There was a wall.",
+    "body": "In 1653, the Dutch settlers of New Amsterdam put up a wooden barrier along the northern edge of their town, worried about an attack by the English. The English took over anyway, and pulled the wall down in 1699."
+  },
+  {
+    "question": "Why does a vaccine have a cow in its name?",
+    "headline": "The first one came from cowpox.",
+    "body": "In 1796, Edward Jenner showed that people given mild cowpox were protected from deadly smallpox. Cowpox was called variolae vaccinae, from vacca, Latin for cow. Louis Pasteur later suggested using “vaccine” for all such treatments."
+  },
+  {
+    "question": "Why is a pineapple called a pineapple?",
+    "headline": "It looks like a pinecone.",
+    "body": "In Middle English, a “pineapple” was a pinecone, the “apple” of a pine tree. Europeans who met the tropical fruit in the Americas thought it looked like one. Many other languages use a form of ananas, from a South American word."
+  },
+  {
+    "question": "Why are traffic lights red, yellow and green?",
+    "headline": "They copied the railroads.",
+    "body": "Railways had long used colored signals, with red for danger. Early on, green meant caution and white meant go, but white was easy to confuse with ordinary lights. Green became “go,” and yellow took over as the warning. Road signals borrowed the system."
+  },
+  {
+    "question": "Why are some folders called manila folders?",
+    "headline": "They were made of rope fiber.",
+    "body": "The sturdy tan paper was first made with manila hemp, or abacá, a relative of the banana that grows in the Philippines and was shipped through Manila. Old rope made from it was a good source of pulp. Today’s folders are ordinary wood pulp, dyed to match."
+  },
+  {
+    "question": "Why is there a silent b in “debt”?",
+    "headline": "Scholars put it there.",
+    "body": "In Middle English it was dette, from French, with no b in sight or sound. In the 1500s, writers who admired Latin added a b to show the link with debitum. Nobody changed how they said it."
+  },
+  {
+    "question": "Why is the dark center of your eye called a pupil?",
+    "headline": "Look closely and you’ll see a doll.",
+    "body": "The Latin pupilla meant “little doll.” Look into someone’s eye and you’ll see a tiny reflection of yourself, like a doll in the window. “Pupil” meaning student comes from the same family of words, for a small child."
+  },
+  {
+    "question": "Why do clocks run clockwise?",
+    "headline": "They copy sundials.",
+    "body": "In the Northern Hemisphere, where mechanical clocks were developed, the shadow on a sundial moves from west through north to east. Clockmakers kept the direction people knew. Had clocks come from south of the equator, “clockwise” might be the other way."
+  },
+  {
+    "question": "Why are nachos called nachos?",
+    "headline": "Nacho is a nickname.",
+    "body": "Ignacio “Nacho” Anaya worked at a restaurant in Piedras Negras, Mexico. In the early 1940s, a group of American women arrived when the cook couldn’t be found, so he topped fried tortilla pieces with cheese and jalapeños. He called them “Nacho’s especiales.”"
+  },
+  {
+    "question": "Why do people watch a groundhog on February 2?",
+    "headline": "It used to be a badger.",
+    "body": "February 2 is Candlemas, and an old European saying held that a sunny Candlemas meant more winter. In German-speaking areas, the forecaster was a badger. Settlers in Pennsylvania brought the custom over and gave the job to the local groundhog."
+  },
+  {
+    "question": "Why is a planet called a planet?",
+    "headline": "It’s a wanderer.",
+    "body": "Greek stargazers saw that most stars hold their patterns, while a few bright points drift through them from night to night. They called those asteres planetai, “wandering stars.”"
+  },
+  {
+    "question": "Who named Pluto?",
+    "headline": "An 11-year-old girl.",
+    "body": "In March 1930, Venetia Burney of Oxford heard about the new planet at breakfast and suggested the Roman god of the underworld. Her grandfather passed it on to an astronomer. It helped that PL were the initials of Percival Lowell, who had started the search."
+  },
+  {
+    "question": "Why is a cobweb called a cobweb?",
+    "headline": "Cob was a spider.",
+    "body": "In Middle English, a spider was a coppe, from the Old English ātorcoppe, roughly “poison head.” A coppeweb was simply a spider’s web. Tolkien fans may recognize “attercop,” the insult Bilbo shouts at spiders."
+  },
+  {
+    "question": "Where does German chocolate cake come from?",
+    "headline": "Texas, more or less.",
+    "body": "In 1852, Samuel German developed a sweet baking chocolate for the Baker’s company, which named it Baker’s German’s Sweet Chocolate. In 1957, a Dallas newspaper printed a Texas reader’s cake recipe that used it. Over time, the ’s fell off."
+  },
+  {
+    "question": "Why is crossing a street carelessly called jaywalking?",
+    "headline": "“Jay” was an insult.",
+    "body": "Around 1900, a “jay” was a country bumpkin who didn’t know how to behave in a city. As cars took over the streets, auto interests and safety campaigns pushed “jaywalker” to shame people who walked where they liked."
+  },
+  {
+    "question": "Why do many brides wear white?",
+    "headline": "Queen Victoria did.",
+    "body": "Brides once wore their best dress, whatever color it was, and red was popular. When Victoria married in white satin and lace in 1840, the pictures spread everywhere. The idea that white stood for purity was attached afterward."
+  },
+  {
+    "question": "Why is a run of three successes called a hat trick?",
+    "headline": "Someone really won a hat.",
+    "body": "In 1858, English cricketer H.H. Stephenson took three wickets with three balls in a row. Fans passed around a collection and bought him a hat, so the story goes. The phrase spread to soccer, hockey and beyond."
+  },
+  {
+    "question": "Who invented the Popsicle?",
+    "headline": "A forgetful kid.",
+    "body": "In 1905, 11-year-old Frank Epperson is said to have left a cup of powdered soda mix and water on his porch overnight with the stirring stick still in it. It froze. Years later he patented his “Epsicle,” which his children called “Pop’s ’sicle.”"
+  },
+  {
+    "question": "Why is an unstoppable force called a juggernaut?",
+    "headline": "It was a giant chariot.",
+    "body": "Every year in Puri, India, the Hindu god Jagannath is carried through the streets on an enormous wooden chariot pulled by crowds. European visitors brought home lurid, often exaggerated stories of people crushed under its wheels."
+  },
+  {
+    "question": "Why is someone running for office called a candidate?",
+    "headline": "They dressed in bright white.",
+    "body": "Romans seeking office rubbed chalk into their togas to make them gleam, and were called candidati, from candidus, “bright white.” “Candid” comes from the same word. Voters can judge whether the two still go together."
+  },
+  {
+    "question": "What’s the tiny hole in an airplane window for?",
+    "headline": "It balances the pressure.",
+    "body": "A cabin window usually has three panes. The small “breather hole” in the middle one lets cabin air into the gap, so the strong outer pane carries the pressure and the middle one is a spare. It also helps keep the view from fogging up."
+  },
+  {
+    "question": "Why is a wedding ring worn on the fourth finger?",
+    "headline": "A vein was said to run to the heart.",
+    "body": "Roman-era writers passed on the belief that a vein or nerve ran straight from that finger to the heart. It was later called the vena amoris, the “vein of love.” It doesn’t exist: every finger has much the same plumbing."
+  },
+  {
+    "question": "Why is a place for sports or concerts called an arena?",
+    "headline": "It’s Latin for sand.",
+    "body": "Roman amphitheaters covered their floors in sand, harena in Latin, to soak up blood and give fighters something to grip. The floor’s name came to mean the whole building."
+  },
+  {
+    "question": "Why does popcorn pop?",
+    "headline": "It’s a tiny pressure cooker.",
+    "body": "Each kernel holds a little water sealed inside a tough hull. As it heats, the water turns to steam and the pressure climbs until the hull bursts. The soft starch inside puffs up and sets almost instantly."
+  },
+  {
+    "question": "Why is a leotard called a leotard?",
+    "headline": "It’s named after a daring young man.",
+    "body": "Jules Léotard was a French acrobat who performed the first flying trapeze act in 1859. He wore a snug one-piece so that nothing got in his way and his muscles were on show. He also inspired the song about “the daring young man on the flying trapeze.”"
+  },
+  {
+    "question": "Why do some coins have ridged edges?",
+    "headline": "To catch cheats.",
+    "body": "When coins were made of silver and gold, people would shave slivers off the edges and spend the rest at full value. A ridged edge made any trimming obvious. Pennies and nickels weren’t worth shaving, so they stayed smooth."
+  },
+  {
+    "question": "Why is a preview called a trailer if it comes first?",
+    "headline": "It used to come last.",
+    "body": "In the 1910s, theaters ran advertisements for coming films after the main feature, so they trailed behind it. Audiences tended to leave before they played, so they were moved to the front. The name didn’t move with them."
+  },
+  {
+    "question": "Why do we say “hello” on the phone?",
+    "headline": "Edison won.",
+    "body": "Alexander Graham Bell wanted people to answer with “ahoy.” Thomas Edison suggested “hello,” then mostly a shout of surprise or a way to get attention. Early phone books and operators went with Edison."
+  },
+  {
+    "question": "Why is an apron called an apron?",
+    "headline": "It used to be a napron.",
+    "body": "The word came from the French naperon, a small tablecloth, and is a cousin of “napkin.” People hearing “a napron” wrote down “an apron,” and the mistake won. The same thing happened to “a nadder,” now “an adder.”"
+  },
+  {
+    "question": "Why is the Eiffel Tower still standing?",
+    "headline": "It’s a good antenna.",
+    "body": "The tower was built for the 1889 World’s Fair with a permit for 20 years, after which the city could take it down. Gustave Eiffel encouraged scientific uses, and by 1909 it was too valuable for military radio to lose."
+  },
+  {
+    "question": "Why is a bikini called a bikini?",
+    "headline": "It’s named after a nuclear test.",
+    "body": "In July 1946, the United States began testing atomic bombs at Bikini Atoll in the Pacific. Days later, French designer Louis Réard launched his tiny two-piece and gave it the name in the headlines, hoping for a similar reaction."
+  },
+  {
+    "question": "Why is a Frisbee called a Frisbee?",
+    "headline": "It’s named after a pie.",
+    "body": "The Frisbie Pie Company of Bridgeport, Connecticut, sold pies in tin plates that college students liked to throw around. When Wham-O heard the name for the game, it borrowed it for its plastic disc in 1957 and changed the spelling."
+  },
+  {
+    "question": "Why can birds eat hot chili peppers?",
+    "headline": "They can’t feel the burn.",
+    "body": "Capsaicin sets off a heat sensor in the mouths of mammals, but the bird version of that sensor barely responds to it. That suits the plant: mammals crush its seeds, while birds swallow them whole and spread them around."
+  },
+  {
+    "question": "Why is orange called orange?",
+    "headline": "The fruit came first.",
+    "body": "English borrowed the word for the fruit, which traveled from Sanskrit through Persian, Arabic and French. It wasn’t used for the color until around the 1500s. Before that, English speakers called the color something like “yellow-red.”"
+  },
+  {
+    "question": "Why do some languages say “tea” and others “chai”?",
+    "headline": "It depends how it got there.",
+    "body": "Both come from Chinese. In the port region of Fujian, the word was te, and Dutch ships carried it to much of Europe. Elsewhere it was cha, which spread overland through Persia, where it became chay, and on to Russia, India and beyond."
+  },
+  {
+    "question": "Why is malaria called malaria?",
+    "headline": "It means “bad air.”",
+    "body": "Italians blamed the fever on foul air, mala aria, rising from marshes. They were right about the marshes and wrong about the air. In the 1890s, scientists showed that mosquitoes breeding there were passing on the parasite."
+  },
+  {
+    "question": "Why is a boxing ring square?",
+    "headline": "It used to be a circle.",
+    "body": "Early prizefights took place inside a ring of spectators, or in a circle scratched on the ground. Once ropes and stakes came in, a square was simply easier to build. By the 1838 London rules, a ring was a roped square, but the name stayed."
+  },
+  {
+    "question": "Why is a hit movie called a blockbuster?",
+    "headline": "It was a bomb.",
+    "body": "In World War II, “blockbuster” was the press’s word for huge Allied bombs that could destroy a whole city block. Advertisers soon borrowed it for anything with explosive impact. Oddly, a movie that “bombs” is a flop."
+  },
+  {
+    "question": "What was the Hollywood sign built to sell?",
+    "headline": "Houses.",
+    "body": "When it went up in 1923, it read HOLLYWOODLAND, an advertisement for a new housing development. It was meant to last about a year and a half. The last four letters were removed when it was repaired in 1949."
+  },
+  {
+    "question": "Why is stalling a vote by talking called a filibuster?",
+    "headline": "It’s a word for pirates.",
+    "body": "It comes from the Dutch vrijbuiter, “freebooter,” someone who plundered freely. Spanish turned it into filibustero, and in the 1850s Americans used it for adventurers who raided Latin America. Senators who hijacked debate got the same name."
+  },
+  {
+    "question": "Why is a tsunami called a tsunami?",
+    "headline": "It means “harbor wave.”",
+    "body": "In Japanese, tsu is harbor and nami is wave. Out at sea, a tsunami may pass under a boat almost unnoticed. Fishermen could come home from a calm day to find their harbor destroyed."
+  },
+  {
+    "question": "What were high heels first made for?",
+    "headline": "They were riding shoes for men.",
+    "body": "Persian horsemen wore heels to lock their feet into stirrups while they stood to shoot arrows. Around 1600, European noblemen copied the look to seem bold and tall. Women took it up as well, and men eventually dropped it."
+  },
+  {
+    "question": "Why are capital letters called uppercase?",
+    "headline": "They lived in the upper case.",
+    "body": "Printers once set pages by hand from small metal letters kept in shallow wooden trays called cases. With the trays propped up on a stand, capitals went in the upper case and small letters in the lower one, closer to hand because they were used more often."
+  },
+  {
+    "question": "Who came up with the equals sign?",
+    "headline": "A man tired of writing “is equal to.”",
+    "body": "Welsh mathematician Robert Recorde introduced it in a 1557 book to avoid repeating the words. He chose two parallel lines because “no two things can be more equal.”"
+  },
+  {
+    "question": "Why is breakfast cereal called cereal?",
+    "headline": "It’s named after a goddess.",
+    "body": "Ceres was the Roman goddess of grain and the harvest, and the Latin cerealis meant “of Ceres.” It was used for grain crops long before anyone thought to put one in a box with a toy."
+  },
+  {
+    "question": "Why are stop signs red?",
+    "headline": "They used to be yellow.",
+    "body": "Red was always the obvious choice, but early red dyes faded in the sun. So American stop signs were yellow from the 1920s until 1954, when durable red materials finally made the switch possible."
+  },
+  {
+    "question": "Why is a nickname called a nickname?",
+    "headline": "It lost a letter in the wrong place.",
+    "body": "It was once “an eke name,” with eke meaning “also,” so an extra name. Said aloud, the n slid over, and “an eke name” became “a nekename.”"
+  },
+  {
+    "question": "Why does the Statue of Liberty look green?",
+    "headline": "It’s a copper statue.",
+    "body": "When it was unveiled in 1886, it was the color of a new penny. Over the next few decades, air and moisture turned the copper skin brown and then blue-green. The coating, called a patina, also protects the metal beneath."
+  },
+  {
+    "question": "Why is a tuxedo called a tuxedo?",
+    "headline": "It’s named after a country club town.",
+    "body": "In the 1880s, the tailless dinner jacket was catching on in England. It became known in America through members of the club in Tuxedo Park, New York. The place name itself comes from the local Lenape people."
+  },
+  {
+    "question": "Why do we use π for the circle number?",
+    "headline": "It’s for “periphery.”",
+    "body": "The Greek letter pi starts the Greek word for periphery, the way around a circle. Welsh mathematician William Jones used it for the ratio in 1706, and it caught on after Leonhard Euler adopted it. Archimedes never called it pi."
+  },
+  {
+    "question": "Why is sarcasm called sarcasm?",
+    "headline": "It tears flesh.",
+    "body": "The Greek sarkazein meant to strip off flesh, the way dogs do, and later to sneer or speak bitterly. The same root, sarx, “flesh,” gives us sarcophagus: a “flesh-eater.”"
+  },
+  {
+    "question": "Why do your fingers wrinkle in the bath?",
+    "headline": "Your nerves do it on purpose.",
+    "body": "It isn’t just skin soaking up water: people with damaged finger nerves don’t wrinkle. The nervous system narrows blood vessels under the skin, which pulls it into folds. The wrinkles seem to help us grip wet things."
+  },
+  {
+    "question": "What color was first officially tied to St. Patrick?",
+    "headline": "Blue.",
+    "body": "When the Order of St. Patrick was founded in 1783, its color was a shade of blue, and “St. Patrick’s blue” still turns up in Irish emblems. Green took over as it became linked with Irish nationalism, shamrocks and the island itself."
+  },
+  {
+    "question": "Why is a mile called a mile?",
+    "headline": "It’s a thousand paces.",
+    "body": "The Roman mile was mille passus, “a thousand paces,” with each pace counted as two steps, about five feet. In 1593, England set its mile at 5,280 feet so it would match eight furlongs, a farmers’ measure."
+  },
+  {
+    "question": "Why do ships have a starboard side?",
+    "headline": "It’s the steering side.",
+    "body": "Before rudders were fixed to the stern, boats were steered with a large oar on the right, since most people are right-handed. Old English called it the stēorbord, the “steer side.” Stars had nothing to do with it."
+  },
+  {
+    "question": "Why is teasing someone with something they can’t have called tantalizing?",
+    "headline": "It’s from a Greek punishment.",
+    "body": "In Greek myth, King Tantalus offended the gods and was made to stand in water beneath branches of fruit. Whenever he bent to drink or reached to eat, the water and the fruit drew away."
+  },
+  {
+    "question": "Why are there 18 holes on a golf course?",
+    "headline": "St. Andrews merged a few short ones.",
+    "body": "The Old Course in Scotland once had 22 holes to a round. In 1764, golfers there decided several were too short and combined them, which left 18. As St. Andrews grew into golf’s authority, other courses fell in line."
+  },
+  {
+    "question": "Why is someone who takes the blame called a scapegoat?",
+    "headline": "There was a goat.",
+    "body": "In the Bible’s Book of Leviticus, a priest lays the people’s sins on a goat and sends it away into the wilderness. William Tyndale coined “scapegoat” in his 1530 translation, meaning the goat that escapes."
+  },
+  {
+    "question": "Why do we eat beef but raise cows?",
+    "headline": "Blame the Norman Conquest.",
+    "body": "After 1066, England’s rulers spoke French and its farmers spoke English. The animals kept their English names, cow, pig and sheep, while the meat took the French ones that became beef, pork and mutton."
+  },
+  {
+    "question": "Why is being bankrupt called being bankrupt?",
+    "headline": "It means “broken bench.”",
+    "body": "Italian moneylenders did business at a bench, or banca, which also gives us “bank.” Banca rotta means “broken bench.” The story that a failed banker’s bench was really smashed may be just that, a story."
+  },
+  {
+    "question": "Why is a film clip called footage?",
+    "headline": "Film was measured in feet.",
+    "body": "Early movie film was sold, shot and edited by length, and a foot of standard 35mm film holds 16 frames. The amount you had was your “footage.” Digital files have no length in feet, but nobody changed the word."
+  },
+  {
+    "question": "What tipped off the inventor of the microwave oven?",
+    "headline": "A melted snack.",
+    "body": "In 1945, Raytheon engineer Percy Spencer was near a working radar tube when he noticed that the candy in his pocket had gone soft. He tried popcorn kernels next, and then an egg, which exploded."
+  },
+  {
+    "question": "Why is pound cake called pound cake?",
+    "headline": "It’s the whole recipe.",
+    "body": "The original took a pound each of flour, butter, sugar and eggs. Dating from the 1700s, it was easy to remember even if you couldn’t read a cookbook. It also fed a crowd, so later recipes cut it down."
+  },
+  {
+    "question": "Why are eggs part of Easter?",
+    "headline": "They piled up during Lent.",
+    "body": "For centuries, the medieval church didn’t allow eggs during the forty days of Lent. Hens kept laying anyway, so by Easter there were plenty to eat and give away. Christians also saw the egg as a sign of new life and of the empty tomb."
+  },
+  {
+    "question": "How did the Canary Islands get their name?",
+    "headline": "The bird is named after the islands, and the islands after dogs.",
+    "body": "The Romans called one of the islands Canaria, from canis, Latin for dog. Pliny the Elder wrote that it was full of huge dogs. The small songbirds that live there were named after the islands, not the other way around."
+  },
+  {
+    "question": "Why is being forced to apologize called eating humble pie?",
+    "headline": "It was a real pie.",
+    "body": "Umbles were the heart, liver and other innards of a deer, baked into a pie that’s usually described as food for the lower ranks. “Umble” and “humble” sounded so alike that the pun was waiting to happen."
+  },
+  {
+    "question": "Why is the @ sign in email addresses?",
+    "headline": "It was sitting there, unused.",
+    "body": "In 1971, engineer Ray Tomlinson needed something to separate a user’s name from their computer’s name. He looked at his keyboard and chose @ because it would never appear in anyone’s name, and it already meant “at.”"
+  },
+  {
+    "question": "Why is an elaborate trick called a hoax?",
+    "headline": "It’s probably short for hocus-pocus.",
+    "body": "“Hoax” showed up in the late 1700s and is most likely a squeezed version of “hocus,” which meant to trick someone. That came from “hocus pocus,” the mock-Latin patter conjurers used to distract a crowd."
+  },
+  {
+    "question": "Why is WD-40 called WD-40?",
+    "headline": "The first 39 didn’t work.",
+    "body": "In 1953, the Rocket Chemical Company in San Diego was trying to make something to keep rust off. The name stands for “Water Displacement, 40th formula,” straight from the lab notes. It was first used to protect Atlas missiles."
+  },
+  {
+    "question": "Why do you get goosebumps?",
+    "headline": "You’re trying to fluff up your fur.",
+    "body": "Tiny muscles pull each hair upright when you’re cold or scared. On a furry animal, that traps warm air or makes it look bigger. We lost most of the fur but kept the reflex."
+  },
+  {
+    "question": "Why is an orangutan called an orangutan?",
+    "headline": "It’s not about the color.",
+    "body": "In Malay, orang means person and hutan means forest, so an orangutan is a “person of the forest.” That its fur is orange is pure coincidence."
+  },
+  {
+    "question": "Why is a TV drama called a soap opera?",
+    "headline": "Soap companies paid for them.",
+    "body": "In the 1930s, daytime radio serials were aimed at women at home, and makers of soap and cleaning products such as Procter & Gamble sponsored and even produced them. “Opera” was a joke about the melodrama."
+  },
+  {
+    "question": "Why do we call raising a glass a “toast”?",
+    "headline": "There was toast in it.",
+    "body": "In the 1500s and 1600s, people floated bits of spiced toast in wine or ale for flavor. The person being honored came to be thought of as adding flavor to the drink, just like the bread, and took on its name."
+  },
+  {
+    "question": "Why is isolating the sick called quarantine?",
+    "headline": "It means “forty days.”",
+    "body": "During plague outbreaks, ships arriving in Venice had to wait at anchor before anyone could come ashore. The wait was set at forty days, quaranta giorni in Italian. The number dropped out of the rule long ago, but it never left the word."
+  },
+  {
+    "question": "Why is a baker’s dozen thirteen?",
+    "headline": "It was insurance.",
+    "body": "Medieval English law set the weight of bread for its price, and bakers who sold short faced fines or worse. The usual explanation is that they threw in an extra loaf with each dozen to be safe."
+  },
+  {
+    "question": "Why is a wild uproar called bedlam?",
+    "headline": "It was a hospital.",
+    "body": "London’s Hospital of St. Mary of Bethlehem took in people with mental illness from the Middle Ages on. Londoners shortened “Bethlehem” to “Bedlam,” and by the 1600s the hospital’s name meant any scene of noise and chaos."
+  },
+  {
+    "question": "Why are gems weighed in carats?",
+    "headline": "It was a bean.",
+    "body": "Carob seeds were used as small weights because people believed they were all alike. (They vary about as much as other seeds do.) The Greek word for one, keration, “little horn,” became “carat,” now fixed at exactly 0.2 grams."
+  },
+  {
+    "question": "Why is the “lead” in a pencil called lead?",
+    "headline": "People thought it was.",
+    "body": "When a big deposit of graphite was found in Borrowdale, England, in the 1500s, people took the dark, shiny stuff for a kind of lead. Chemists worked out that it was carbon some two centuries later. Pencils have never had lead cores."
+  },
+  {
+    "question": "Why do pen caps have a hole in the top?",
+    "headline": "It could save your life.",
+    "body": "People chew pen caps, and sometimes inhale them. The hole lets some air pass if a cap gets stuck in a throat. BIC added it to its caps in the 1990s to meet a safety standard."
+  },
+  {
+    "question": "Why is refusing to buy from someone called a boycott?",
+    "headline": "It happened to a man named Boycott.",
+    "body": "Captain Charles Boycott managed land in County Mayo, Ireland. In 1880, after he moved to evict tenants, neighbors stopped working for him, shops stopped serving him and the mail stopped coming. Newspapers had turned his name into a verb within weeks."
+  },
+  {
+    "question": "Why do surgeons wear green or blue?",
+    "headline": "White was blinding.",
+    "body": "Surgeons once operated in white. Under bright lights it was hard on the eyes, and after staring at red blood they’d see ghostly green patches on white cloth. Green and blue, opposite red on the color wheel, fix both problems."
+  },
+  {
+    "question": "Why is being famous called being in the limelight?",
+    "headline": "It was lit by burning lime.",
+    "body": "Before electric spotlights, theaters aimed a very hot flame at a block of quicklime, which glowed a brilliant white. The beam picked out the star of the show. No citrus was involved."
+  },
+  {
+    "question": "Why is & called an ampersand?",
+    "headline": "It’s a slurred schoolroom chant.",
+    "body": "In the early 1800s, & was recited at the end of the alphabet. Children finished with “X, Y, Z, and per se and,” meaning “and, by itself, ‘and.’” Say that fast enough and you get “ampersand.”"
+  },
+  {
+    "question": "Why do Americans call it soccer?",
+    "headline": "The British made it up.",
+    "body": "In 1860s England, “association football” was named to set it apart from rugby football. Students at Oxford liked to chop words and add “-er,” so rugby became “rugger” and association became “soccer.” Britain later let the word fade."
+  },
+  {
+    "question": "Why is a trusted adviser called a mentor?",
+    "headline": "He’s a character in the Odyssey.",
+    "body": "When Odysseus left for Troy, he put his old friend Mentor in charge of his household and son. Much of the good advice actually came from the goddess Athena, who kept disguising herself as him."
+  },
+  {
+    "question": "What inspired Velcro?",
+    "headline": "A walk with a dog.",
+    "body": "In 1941, Swiss engineer George de Mestral got curious about the burrs stuck to his dog and his clothes. Under a microscope, he saw tiny hooks that caught on loops of fur and fabric. The name joins the French velours and crochet, velvet and hook."
+  },
+  {
+    "question": "Why is blackmail called blackmail?",
+    "headline": "It has nothing to do with letters.",
+    "body": "“Mail” is an old Scots and northern English word for rent or tribute. In the 1500s, raiders on the Scottish border made farmers pay to be left alone. “Black” marked it as the sinister kind of payment."
+  },
+  {
+    "question": "Why are pretzels twisted?",
+    "headline": "They may be folded arms.",
+    "body": "The name comes through German from a Latin word for “arm,” and the shape looks like arms crossed over the chest. Legend says monks made them as rewards for children who learned their prayers, but no one has proof."
+  },
+  {
+    "question": "Why are unlucky students called dunces?",
+    "headline": "He was actually brilliant.",
+    "body": "John Duns Scotus was one of the sharpest thinkers of the Middle Ages. In the 1500s, scholars of the new learning mocked his stubborn followers as “Dunsmen” or “dunces,” and the word came to mean someone who can’t learn."
+  },
+  {
+    "question": "Why do the Olympic rings have five colors?",
+    "headline": "They covered every flag.",
+    "body": "Pierre de Coubertin designed the symbol in 1913. The five rings stand for the five parts of the world taking part. He noted that the colors, together with the white background, could make the flag of every competing nation at the time."
+  },
+  {
+    "question": "Why is shampoo called shampoo?",
+    "headline": "It was a massage.",
+    "body": "The Hindi chāmpo means “press” or “knead.” In the 1800s, Sake Dean Mahomed, born in India, offered “shampooing” steam baths and massages in Brighton, and treated British kings. Only later did the word narrow to washing hair."
+  },
+  {
+    "question": "Why are emoji called emoji?",
+    "headline": "It’s not about emotion.",
+    "body": "Emoji is Japanese: e means picture and moji means written character. The likeness to “emotion” and “emoticon” is an accident, though it surely helped the word catch on in English."
+  },
+  {
+    "question": "Why is September the ninth month if its name means seven?",
+    "headline": "The year used to start in March.",
+    "body": "The old Roman calendar began in March, which made September, October, November and December months seven to ten: septem, octo, novem, decem. The year’s start moved to January, but the names were left alone."
+  },
+  {
+    "question": "Why is going berserk called going berserk?",
+    "headline": "It may be a bear shirt.",
+    "body": "Berserkers were Norse warriors said to fight in a wild, trancelike fury. The name likely comes from words for “bear” and “shirt,” for the skins they wore. Another reading is “bare shirt,” meaning without armor."
+  },
+  {
+    "question": "Why are American school buses yellow?",
+    "headline": "One meeting in 1939.",
+    "body": "Educator Frank Cyr gathered school officials and bus makers in New York to set national standards. He hung up color swatches, and the group chose a yellow-orange because black lettering on it was easiest to read in the dim light of early morning."
+  },
+  {
+    "question": "Why is a cappuccino called a cappuccino?",
+    "headline": "It’s the color of a monk’s robe.",
+    "body": "Capuchin friars wear brown habits with a pointed hood, or cappuccio. Coffee mixed with milk or cream turned a similar brown, and Viennese cafés were serving a Kapuziner long before the foamy Italian version."
+  },
+  {
+    "question": "What are you really hitting when you hit your funny bone?",
+    "headline": "It isn’t a bone.",
+    "body": "It’s the ulnar nerve, which runs through a narrow channel at the inside of your elbow with little to cushion it. Bump it against the bone and you get that electric tingle right down to your ring and little fingers."
+  },
+  {
+    "question": "Why is noon called noon?",
+    "headline": "It used to be 3 p.m.",
+    "body": "It comes from the Latin nona hora, the “ninth hour” counted from sunrise, which was around three in the afternoon. The church prayers and the meal tied to that hour crept earlier in the Middle Ages, and the word came with them."
+  },
+  {
+    "question": "Why does “salary” sound like salt?",
+    "headline": "It comes from the Latin word for it.",
+    "body": "The Roman salarium was an allowance, and its name is built on sal, salt. You’ll often hear that soldiers were paid in salt, but there’s no good evidence for that. What exactly the link was remains a puzzle."
+  },
+  {
+    "question": "Why is an algorithm called an algorithm?",
+    "headline": "It’s a mathematician’s name.",
+    "body": "Muhammad ibn Musa al-Khwarizmi worked in Baghdad in the 800s. When his book on calculating with Hindu-Arabic numerals was translated into Latin, his name became Algoritmi. It came to mean the method, and later any step-by-step procedure."
   }
 ]
