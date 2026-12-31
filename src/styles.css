@@ -358,18 +358,20 @@ a:focus-visible {
   color: var(--accent);
 }
 /* Spans the screen so iOS Safari extends its background behind the status bar.
-   Safari ignores narrower bars and lets the list show through above them. */
+   Safari ignores narrower bars and lets the list show through above them.
+   The tuck overlaps the two, as rounding can leave a one-pixel gap between. */
 .arch-search {
   --to-screen-edge: calc(50% - 50vw);
+  --tuck: 2px;
   position: sticky;
-  top: env(safe-area-inset-top, 0px);
+  top: calc(env(safe-area-inset-top, 0px) - var(--tuck));
   z-index: 1;
   display: flex;
   align-items: center;
   gap: 1rem;
-  height: 3.5rem;
-  margin-inline: var(--to-screen-edge);
-  padding-inline: calc(-1 * var(--to-screen-edge));
+  height: calc(3.5rem + var(--tuck));
+  margin: calc(-1 * var(--tuck)) var(--to-screen-edge) 0;
+  padding: var(--tuck) calc(-1 * var(--to-screen-edge)) 0;
   background: var(--bg);
 }
 .arch-search::after {
