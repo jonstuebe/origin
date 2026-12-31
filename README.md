@@ -1,6 +1,6 @@
 # Origin
 
-One question a day about where everyday words and things come from. Pick one of four answers, see whether you got it, and share a spoiler-free line. Past questions live in the archives.
+One question a day about where everyday words and things come from. Pick one of four answers, see whether you got it, and share a spoiler-free line. Past questions live in the archives, with a search that forgives typos.
 
 Live at **https://origin.jonstuebe.com**.
 
@@ -109,6 +109,7 @@ src/                 Foldkit app
   serviceWorker.ts   registers the service worker; activates a waiting update on Reload
   view.ts            pages: today, past edition, archives
   domain.ts          Fact/Archive/Progress schemas, saved-progress migration, streak and tallies
+  search.ts          typo-tolerant archive search by question, number and date
   season.ts          December Advent note
   route.ts           /, /archive, /no/:number
   *.test.ts          story (update) and scene (view) tests

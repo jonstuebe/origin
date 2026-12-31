@@ -66,6 +66,7 @@ export const init: Runtime.RoutingApplicationInit<Model, Message, Flags> = (
     todayFact: FactAsyncData.Idle(),
     pastFact: FactAsyncData.Idle(),
     archive: ArchiveAsyncData.Idle(),
+    archiveQuery: '',
     progress: flags.progress,
     maybeShareOutcome: Option.none(),
     appUpdate: AppUpdate.Current(),

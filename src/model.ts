@@ -12,6 +12,7 @@ export const Model = Schema.Struct({
   todayFact: FactAsyncData.schema,
   pastFact: FactAsyncData.schema,
   archive: ArchiveAsyncData.schema,
+  archiveQuery: Schema.String,
   progress: Progress,
   maybeShareOutcome: Schema.Option(ShareOutcome),
   appUpdate: AppUpdate,

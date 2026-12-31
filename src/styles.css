@@ -324,7 +324,6 @@ a:focus-visible {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--hair);
 }
 .archive li a {
   display: grid;
@@ -341,10 +340,83 @@ a:focus-visible {
 .archive li a .d {
   color: var(--soft);
   font-size: 0.9rem;
+  text-align: right;
   white-space: nowrap;
+}
+.archive li a .mark {
+  display: block;
+  font-style: italic;
+}
+.archive li a .mark.is-right {
+  color: var(--accent);
 }
 .archive li a:hover .t {
   color: var(--accent);
+}
+.arch-search {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 3.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--faint);
+  transition: border-color 0.2s;
+}
+.arch-search::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+}
+.arch-search:focus-within {
+  border-color: var(--accent);
+}
+.arch-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  appearance: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+.arch-search input::placeholder {
+  color: var(--soft);
+  font-style: italic;
+  opacity: 1;
+}
+.arch-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.arch-search .count {
+  color: var(--soft);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.arch-search .clear {
+  height: 100%;
+  color: var(--soft);
+}
+.arch-search .clear:hover {
+  color: var(--ink);
+}
+.arch-search .clear:focus-visible {
+  outline-offset: -4px;
+}
+.results-start {
+  scroll-margin-top: 3.5rem;
+}
+/* Keeps the page tall enough that the search bar stays put as results shrink. */
+.arch-results.is-searching {
+  min-height: 100vh;
 }
 .empty {
   margin: 1.2rem 0 0;

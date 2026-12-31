@@ -3,7 +3,11 @@ import { AsyncData } from 'foldkit'
 import { Document, Html, HtmlBuilder } from 'foldkit/html'
 
 import * as Advent from './advent'
-import { RESULT_ID } from './command'
+import {
+  ARCHIVE_RESULTS_START_ID,
+  ARCHIVE_SEARCH_ID,
+  RESULT_ID,
+} from './command'
 import {
   AppUpdate,
   type ArchiveEntry,
@@ -11,6 +15,7 @@ import {
   type Fact,
   type FactState,
   FetchError,
+  type Progress,
   countGuesses,
   dayProgress,
   guessOutcome,
@@ -21,6 +26,7 @@ import { countdown, longDate, shortDate } from './format'
 import { Message } from './message'
 import { type Model } from './model'
 import { AppRoute, archiveRouter, editionRouter, todayRouter } from './route'
+import { isSearching, searchEntries } from './search'
 import { ADVENT_PATH, adventNote } from './season'
 
 type H = HtmlBuilder<Message>
@@ -380,7 +386,21 @@ const dayPageView = (number: number, model: Model, h: H): Html =>
 
 // ARCHIVE
 
-const archiveEntryView = (entry: ArchiveEntry, h: H): Html =>
+const playedMarkView = (day: DayProgress, h: H): Html =>
+  DayProgress.match(day, {
+    Untouched: () => h.empty,
+    LegacyRevealed: () => h.span([h.Class('mark')], [' Seen']),
+    Guessed: ({ choice, answer }) =>
+      guessOutcome(choice, answer) === 'Right'
+        ? h.span([h.Class('mark is-right')], [' ✓ Right'])
+        : h.span([h.Class('mark')], [' ✕ Missed']),
+  })
+
+const archiveEntryView = (
+  entry: ArchiveEntry,
+  progress: Progress,
+  h: H,
+): Html =>
   h.keyed('li')(
     String(entry.number),
     [],
@@ -390,7 +410,13 @@ const archiveEntryView = (entry: ArchiveEntry, h: H): Html =>
         [
           h.span([h.Class('n')], [String(entry.number)]),
           h.span([h.Class('t')], [entry.question]),
-          h.span([h.Class('d')], [shortDate(entry.date)]),
+          h.span(
+            [h.Class('d')],
+            [
+              shortDate(entry.date),
+              playedMarkView(dayProgress(progress, entry.number), h),
+            ],
+          ),
         ],
       ),
     ],
@@ -406,7 +432,7 @@ const archiveListView = (model: Model, h: H): Html => {
   return AsyncData.match(model.archive, {
     onIdle: () => h.empty,
     onLoading: () => h.p([h.Class('empty')], ['Loading…']),
-    onRefreshing: archive => entriesView(archive.entries, h),
+    onRefreshing: archive => searchableEntriesView(archive.entries, model, h),
     onFailure: () =>
       h.div(
         [],
@@ -415,16 +441,85 @@ const archiveListView = (model: Model, h: H): Html => {
           retryButton(h),
         ],
       ),
-    onStale: ({ data }) => entriesView(data.entries, h),
-    onSuccess: archive => entriesView(archive.entries, h),
+    onStale: ({ data }) => searchableEntriesView(data.entries, model, h),
+    onSuccess: archive => searchableEntriesView(archive.entries, model, h),
   })
 }
 
-const entriesView = (entries: ReadonlyArray<ArchiveEntry>, h: H): Html =>
+const entriesView = (
+  entries: ReadonlyArray<ArchiveEntry>,
+  progress: Progress,
+  h: H,
+): Html =>
   h.ol(
     [],
-    Array.map(entries, entry => archiveEntryView(entry, h)),
+    Array.map(entries, entry => archiveEntryView(entry, progress, h)),
   )
+
+const matchCount = (count: number): string =>
+  count === 1 ? '1 match' : `${count} matches`
+
+const archiveSearchView = (count: number, query: string, h: H): Html =>
+  h.div(
+    [h.Class('arch-search'), h.Role('search')],
+    [
+      h.input([
+        h.Id(ARCHIVE_SEARCH_ID),
+        h.Type('search'),
+        h.AriaLabel('Search past questions'),
+        h.Placeholder('Search past questions'),
+        h.Autocomplete('off'),
+        h.Spellcheck(false),
+        h.Value(query),
+        h.OnInput(value => Message.UpdatedArchiveQuery({ value })),
+      ]),
+      h.span(
+        [h.Class('count'), h.Role('status')],
+        [isSearching(query) ? matchCount(count) : ''],
+      ),
+      query === ''
+        ? h.empty
+        : h.button(
+            [
+              h.Type('button'),
+              h.Class('clear'),
+              h.AriaLabel('Clear search'),
+              h.OnClick(Message.ClickedClearArchiveQuery()),
+            ],
+            ['Clear'],
+          ),
+    ],
+  )
+
+const searchableEntriesView = (
+  entries: ReadonlyArray<ArchiveEntry>,
+  model: Model,
+  h: H,
+): Html => {
+  const query = model.archiveQuery
+  const matches = searchEntries(entries, query)
+  return h.div(
+    [],
+    [
+      archiveSearchView(matches.length, query, h),
+      h.div(
+        [
+          h.Class(
+            isSearching(query) ? 'arch-results is-searching' : 'arch-results',
+          ),
+        ],
+        [
+          h.div([h.Id(ARCHIVE_RESULTS_START_ID), h.Class('results-start')]),
+          Array.match(matches, {
+            onEmpty: () =>
+              h.p([h.Class('empty')], [`Nothing matches “${query.trim()}”.`]),
+            onNonEmpty: found => entriesView(found, model.progress, h),
+          }),
+        ],
+      ),
+    ],
+  )
+}
 
 const archivePageView = (model: Model, h: H): Html =>
   h.section(

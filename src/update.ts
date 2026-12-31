@@ -9,12 +9,14 @@ import {
   ActivateUpdate,
   FetchArchive,
   FetchFact,
+  FocusArchiveSearch,
   FocusResult,
   LoadExternal,
   NavigateInternal,
   SaveProgress,
   ScrollToTop,
   ShareResult,
+  ShowFirstResult,
 } from './command'
 import {
   AppUpdate,
@@ -267,6 +269,19 @@ export const update = (model: Model, message: Message) =>
         archive: () => ArchiveAsyncData.Success({ data: archive }),
       }),
     }),
+
+    UpdatedArchiveQuery: ({ value }) => ({
+      model: modifyFields(model, { archiveQuery: () => value }),
+      commands: [ShowFirstResult()],
+    }),
+
+    ClickedClearArchiveQuery: () => ({
+      model: modifyFields(model, { archiveQuery: () => '' }),
+      commands: [ShowFirstResult(), FocusArchiveSearch()],
+    }),
+
+    CompletedShowFirstResult: () => ({ model }),
+    CompletedFocusArchiveSearch: () => ({ model }),
 
     FoundAppUpdate: () => ({
       model: modifyFields(model, {

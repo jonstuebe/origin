@@ -9,14 +9,17 @@ import {
   role,
   scene,
   text,
+  type,
 } from 'foldkit/scene'
 import { describe, test } from 'vitest'
 
 import {
   ActivateUpdate,
+  FocusArchiveSearch,
   FocusResult,
   SaveProgress,
   ShareResult,
+  ShowFirstResult,
 } from './command'
 import {
   AppUpdate,
@@ -26,7 +29,14 @@ import {
   FetchError,
 } from './domain'
 import { Message, update, view } from './main'
-import { archiveOnNov6, fact1, fact2, modelWith } from './main.fixture'
+import {
+  archiveOnNov25,
+  archiveOnNov6,
+  clockOnNov25,
+  fact1,
+  fact2,
+  modelWith,
+} from './main.fixture'
 import { AppRoute } from './route'
 
 describe('today', () => {
@@ -232,6 +242,76 @@ describe('archives', () => {
         '/no/1',
       ),
       expect(text('Nov 5')).toExist(),
+    )
+  })
+
+  const search = role('searchbox', { name: 'Search past questions' })
+  const openArchives = given(
+    modelWith({
+      clock: clockOnNov25,
+      route: AppRoute.Archive(),
+      archive: ArchiveAsyncData.Success({ data: archiveOnNov25 }),
+    }),
+  )
+  const showedFirstResult = Command.resolve(
+    ShowFirstResult,
+    Message.CompletedShowFirstResult(),
+  )
+
+  test('searching narrows the list, and clearing brings it back', () => {
+    scene(
+      { update, view },
+      openArchives,
+      expect(role('button', { name: 'Clear search' })).toBeAbsent(),
+      type(search, 'nihgtmare'),
+      showedFirstResult,
+      expect(role('link', { name: /nightmare/ })).toExist(),
+      expect(role('link', { name: /onion/ })).toBeAbsent(),
+      expect(text('1 match')).toExist(),
+      click(role('button', { name: 'Clear search' })),
+      showedFirstResult,
+      Command.resolve(
+        FocusArchiveSearch,
+        Message.CompletedFocusArchiveSearch(),
+      ),
+      expect(search).toHaveValue(''),
+      expect(role('link', { name: /onion/ })).toExist(),
+      expect(text('1 match')).toBeAbsent(),
+    )
+  })
+
+  test('each question shows how the reader did on it', () => {
+    scene(
+      { update, view },
+      given(
+        modelWith({
+          clock: clockOnNov25,
+          route: AppRoute.Archive(),
+          archive: ArchiveAsyncData.Success({ data: archiveOnNov25 }),
+          progress: {
+            days: {
+              '20': DayProgress.Guessed({ choice: 1, answer: 1 }),
+              '18': DayProgress.Guessed({ choice: 0, answer: 1 }),
+              '14': DayProgress.LegacyRevealed(),
+            },
+          },
+        }),
+      ),
+      expect(role('link', { name: /onion.*Right$/ })).toExist(),
+      expect(role('link', { name: /Wi-Fi.*Missed$/ })).toExist(),
+      expect(role('link', { name: /denim.*Seen$/ })).toExist(),
+      expect(role('link', { name: /nightmare.*Nov 12$/ })).toExist(),
+    )
+  })
+
+  test('a search with no matches says so', () => {
+    scene(
+      { update, view },
+      openArchives,
+      type(search, 'zzzz'),
+      showedFirstResult,
+      expect(text('Nothing matches “zzzz”.')).toExist(),
+      expect(role('link', { name: /onion/ })).toBeAbsent(),
     )
   })
 })

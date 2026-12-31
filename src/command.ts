@@ -122,6 +122,27 @@ export const FocusResult = Command.define('FocusResult', {
   ),
 })
 
+export const ARCHIVE_SEARCH_ID = 'archive-search'
+
+export const FocusArchiveSearch = Command.define('FocusArchiveSearch', {
+  messages: [Message.CompletedFocusArchiveSearch],
+  execute: Dom.focus(`#${ARCHIVE_SEARCH_ID}`, { preventScroll: true }).pipe(
+    Effect.ignore,
+    Effect.as(Message.CompletedFocusArchiveSearch()),
+  ),
+})
+
+export const ARCHIVE_RESULTS_START_ID = 'archive-results-start'
+
+/** Scrolls back to the start of the archives list when it is above the screen, and stays put when it is already in view. */
+export const ShowFirstResult = Command.define('ShowFirstResult', {
+  messages: [Message.CompletedShowFirstResult],
+  execute: Dom.scrollIntoView(`#${ARCHIVE_RESULTS_START_ID}`).pipe(
+    Effect.ignore,
+    Effect.as(Message.CompletedShowFirstResult()),
+  ),
+})
+
 export const ActivateUpdate = Command.define('ActivateUpdate', {
   messages: [Message.CompletedActivateUpdate],
   execute: activateWaitingUpdate.pipe(
