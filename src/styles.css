@@ -59,6 +59,10 @@ body {
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: oldstyle-nums proportional-nums;
 }
+/* The archive search bar is 50vw either side of centre, which overshoots by a scrollbar. */
+body > * {
+  overflow-x: clip;
+}
 main {
   max-width: 36rem;
   margin: 0 auto;
@@ -353,7 +357,10 @@ a:focus-visible {
 .archive li a:hover .t {
   color: var(--accent);
 }
+/* Spans the screen so iOS Safari extends its background behind the status bar.
+   Safari ignores narrower bars and lets the list show through above them. */
 .arch-search {
+  --to-screen-edge: calc(50% - 50vw);
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 1;
@@ -361,9 +368,19 @@ a:focus-visible {
   align-items: center;
   gap: 1rem;
   height: 3.5rem;
+  margin-inline: var(--to-screen-edge);
+  padding-inline: calc(-1 * var(--to-screen-edge));
   background: var(--bg);
-  border-bottom: 1px solid var(--faint);
-  transition: border-color 0.2s;
+}
+.arch-search::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  width: min(100% - 3rem, 33rem);
+  height: 1px;
+  margin-inline: auto;
+  background: var(--faint);
+  transition: background 0.2s;
 }
 .arch-search::before {
   content: '';
@@ -372,8 +389,8 @@ a:focus-visible {
   height: env(safe-area-inset-top, 0px);
   background: var(--bg);
 }
-.arch-search:focus-within {
-  border-color: var(--accent);
+.arch-search:focus-within::after {
+  background: var(--accent);
 }
 .arch-search input {
   flex: 1;
